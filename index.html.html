@@ -1,0 +1,2000 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Daniel &amp; Jem — Our Little Forever ❤️</title>
+
+  <!-- Google Fonts: Cormorant Garamond (Editorial Serif), Great Vibes (Script), Plus Jakarta Sans (Modern Body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            burgundy: {
+              950: '#1A0208',
+              900: '#24040C',
+              800: '#3D0916',
+              700: '#590D22',
+              600: '#72132C',
+            },
+            crimson: '#8E1832',
+            blush: {
+              100: '#FBF0F3',
+              200: '#F6DCE2',
+              300: '#E6B3BE',
+            },
+            ivory: {
+              50: '#FFFDF9',
+              100: '#FBF7F2',
+              200: '#F3EAE0',
+            },
+            gold: {
+              300: '#F2E2AD',
+              400: '#E9D38E',
+              500: '#D4AF37',
+              600: '#B48B22',
+            }
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            script: ['"Great Vibes"', 'cursive'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* ==========================================================================
+       LUXURY EDITORIAL STATIONERY STYLES & 3D ANIMATIONS
+       ========================================================================== */
+    :root {
+      --burgundy-deep: #24040C;
+      --burgundy-rich: #3D0916;
+      --burgundy-velvet: #590D22;
+      --crimson-rose: #8E1832;
+      --blush-soft: #F6DCE2;
+      --ivory-warm: #FBF7F2;
+      --ivory-pure: #FFFDF9;
+      --gold-champagne: #D4AF37;
+      --gold-light: #E9D38E;
+      --gold-dark: #B48B22;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--ivory-warm);
+      color: #2D1219;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      overflow-x: hidden;
+      background-color: var(--ivory-warm);
+    }
+
+    /* Subtle paper grain texture overlay */
+    .paper-texture {
+      background-image:
+        radial-gradient(rgba(180, 139, 34, 0.04) 1px, transparent 0),
+        radial-gradient(rgba(89, 13, 34, 0.025) 1px, transparent 0);
+      background-size: 28px 28px;
+      background-position: 0 0, 14px 14px;
+    }
+
+    /* Gold foil text gradient */
+    .text-gold-foil {
+      background: linear-gradient(135deg, #B48B22 0%, #E9D38E 45%, #D4AF37 70%, #9E7617 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    /* Gold hairline divider */
+    .gold-divider {
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.7), transparent);
+    }
+
+    /* Glassmorphism panels */
+    .glass-nav {
+      background: rgba(255, 253, 249, 0.84);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(212, 175, 55, 0.28);
+      box-shadow: 0 10px 35px -10px rgba(36, 4, 12, 0.14);
+    }
+
+    .glass-dark {
+      background: rgba(36, 4, 12, 0.72);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(233, 211, 142, 0.25);
+    }
+
+    /* ==========================================================================
+       1. CINEMATIC OPENING ENVELOPE (3D)
+       ========================================================================== */
+    #opening-overlay {
+      background: radial-gradient(circle at 50% 35%, #590D22 0%, #3D0916 48%, #1A0208 100%);
+      transition: opacity 1.1s cubic-bezier(0.22, 1, 0.36, 1), visibility 1.1s ease;
+    }
+    #opening-overlay.is-hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .envelope-scene {
+      perspective: 1200px;
+    }
+
+    .luxury-envelope {
+      position: relative;
+      width: min(88vw, 380px);
+      height: min(58vw, 250px);
+      transform-style: preserve-3d;
+      transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+      box-shadow: 0 30px 70px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(233, 211, 142, 0.25);
+      border-radius: 10px;
+    }
+
+    .luxury-envelope:hover {
+      transform: translateY(-4px) scale(1.01);
+    }
+
+    .env-back {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(145deg, #FBF7F2 0%, #F1E5D8 100%);
+      border-radius: 10px;
+      border: 1px solid rgba(212, 175, 55, 0.45);
+    }
+
+    /* Inner glowing invitation card */
+    .env-card {
+      position: absolute;
+      left: 7%;
+      right: 7%;
+      bottom: 8%;
+      height: 82%;
+      background: linear-gradient(180deg, #FFFDF9 0%, #FBF4EB 100%);
+      border: 1px solid rgba(212, 175, 55, 0.55);
+      border-radius: 6px;
+      box-shadow: 0 8px 24px rgba(36, 4, 12, 0.16);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      z-index: 2;
+      transition: transform 1.05s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 1s ease;
+    }
+
+    .luxury-envelope.is-open .env-card {
+      transform: translateY(-68%) scale(1.04);
+      box-shadow: 0 20px 50px rgba(212, 175, 55, 0.35), 0 0 30px rgba(233, 211, 142, 0.25);
+    }
+
+    /* Envelope front pockets */
+    .env-pocket {
+      position: absolute;
+      inset: 0;
+      z-index: 3;
+      border-radius: 10px;
+      overflow: hidden;
+      pointer-events: none;
+    }
+    .env-pocket::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, #F7EFE5 0%, #EDE0D1 100%);
+      clip-path: polygon(0 0, 52% 54%, 0 100%);
+      border-right: 1px solid rgba(212, 175, 55, 0.2);
+    }
+    .env-pocket::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(225deg, #F5ECE1 0%, #E8D9C8 100%);
+      clip-path: polygon(100% 0, 48% 54%, 100% 100%);
+    }
+    .env-pocket-bottom {
+      position: absolute;
+      inset: 0;
+      z-index: 4;
+      background: linear-gradient(0deg, #EFE3D4 0%, #FBF7F2 100%);
+      clip-path: polygon(0 100%, 50% 46%, 100% 100%);
+      border-radius: 0 0 10px 10px;
+      pointer-events: none;
+      filter: drop-shadow(0 -2px 6px rgba(36, 4, 12, 0.08));
+    }
+
+    /* 3D Animated Top Flap */
+    .env-flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 58%;
+      z-index: 5;
+      transform-origin: top center;
+      transition: transform 0.9s cubic-bezier(0.34, 1.25, 0.64, 1), z-index 0.3s step-end;
+      transform-style: preserve-3d;
+    }
+    .env-flap-inner {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, #FFFDF9 0%, #F2E6D8 100%);
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+      border-top: 1px solid rgba(212, 175, 55, 0.5);
+      filter: drop-shadow(0 6px 10px rgba(36, 4, 12, 0.18));
+    }
+    .luxury-envelope.is-open .env-flap {
+      transform: rotateX(180deg);
+      z-index: 1;
+    }
+
+    /* Champagne Gold Wax Seal */
+    .wax-seal {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -44%);
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      z-index: 6;
+      background: radial-gradient(circle at 32% 30%, #F5E6B3 0%, #D4AF37 45%, #A67C18 85%, #7D5B0F 100%);
+      box-shadow:
+        0 6px 18px rgba(36, 4, 12, 0.45),
+        inset 0 2px 4px rgba(255, 255, 255, 0.65),
+        inset 0 -3px 6px rgba(90, 62, 8, 0.6);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.55s ease, opacity 0.45s ease, box-shadow 0.55s ease;
+    }
+    .wax-seal::after {
+      content: '';
+      position: absolute;
+      inset: 6px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 250, 230, 0.55);
+    }
+    .luxury-envelope.is-open .wax-seal {
+      transform: translate(-50%, -44%) scale(1.35);
+      opacity: 0;
+      box-shadow: 0 0 36px rgba(233, 211, 142, 0.95);
+    }
+
+    /* ==========================================================================
+       2. SECRET ENVELOPES (SECTION 6)
+       ========================================================================== */
+    .secret-env-wrap {
+      perspective: 1000px;
+    }
+    .secret-env-flap {
+      transform-origin: top center;
+      transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+      backface-visibility: hidden;
+    }
+    .secret-env-card.is-opened .secret-env-flap {
+      transform: rotateX(175deg);
+    }
+
+    /* ==========================================================================
+       3. POLAROID & SCRAPBOOK GALLERY
+       ========================================================================== */
+    .polaroid-frame {
+      background: #FFFDF9;
+      padding: 12px 12px 20px 12px;
+      border-radius: 4px;
+      box-shadow: 0 14px 34px -10px rgba(36, 4, 12, 0.16), 0 0 0 1px rgba(212, 175, 55, 0.22);
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.45s ease;
+      position: relative;
+    }
+    .polaroid-frame:hover {
+      transform: translateY(-6px) rotate(0deg) !important;
+      box-shadow: 0 24px 48px -12px rgba(59, 9, 22, 0.24), 0 0 0 1px rgba(212, 175, 55, 0.48);
+      z-index: 10;
+    }
+    .washi-tape {
+      position: absolute;
+      top: -11px;
+      left: 50%;
+      transform: translateX(-50%) rotate(-2deg);
+      width: 78px;
+      height: 22px;
+      background: linear-gradient(90deg, rgba(233, 211, 142, 0.52), rgba(246, 220, 226, 0.62), rgba(233, 211, 142, 0.52));
+      backdrop-filter: blur(2px);
+      border-left: 1px dashed rgba(180, 139, 34, 0.35);
+      border-right: 1px dashed rgba(180, 139, 34, 0.35);
+      box-shadow: 0 2px 6px rgba(36, 4, 12, 0.08);
+      pointer-events: none;
+    }
+
+    /* ==========================================================================
+       4. SCROLL REVEAL & LETTER REVEAL ANIMATIONS
+       ========================================================================== */
+    .reveal-on-scroll {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1), transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal-on-scroll.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .letter-paragraph {
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity 1.1s ease, transform 1.1s ease;
+    }
+    .letter-paragraph.is-revealed {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Heart pulse glow */
+    @keyframes heartPulseGlow {
+      0%, 100% { transform: scale(1); filter: drop-shadow(0 0 10px rgba(212, 175, 55, 0.45)); }
+      50% { transform: scale(1.12); filter: drop-shadow(0 0 24px rgba(233, 211, 142, 0.85)); }
+    }
+    .animate-heart-glow {
+      animation: heartPulseGlow 2.4s ease-in-out infinite;
+    }
+
+    /* Floating petal keyframe for Finale */
+    @keyframes driftDown {
+      0% { transform: translateY(-10vh) translateX(0) rotate(0deg); opacity: 0; }
+      15% { opacity: 0.7; }
+      85% { opacity: 0.55; }
+      100% { transform: translateY(105vh) translateX(40px) rotate(320deg); opacity: 0; }
+    }
+    .finale-petal {
+      position: absolute;
+      top: -40px;
+      pointer-events: none;
+      animation: driftDown linear infinite;
+    }
+
+    /* Edit mode visibility */
+    body:not(.edit-mode) .edit-only {
+      display: none !important;
+    }
+    body.edit-mode .editable-outline {
+      outline: 1px dashed rgba(212, 175, 55, 0.65);
+      outline-offset: 3px;
+      border-radius: 6px;
+    }
+
+    /* Custom scrollbar */
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: #FBF7F2; }
+    ::-webkit-scrollbar-thumb { background: #C8A252; border-radius: 99px; }
+    ::-webkit-scrollbar-thumb:hover { background: #8E1832; }
+  </style>
+</head>
+<body class="paper-texture text-burgundy-900 antialiased selection:bg-blush-200 selection:text-burgundy-900">
+
+  <!-- Ambient Canvas for Golden Sparkles, Rose Petals & Celebrations -->
+  <canvas id="ambient-canvas" class="fixed inset-0 pointer-events-none z-40" aria-hidden="true"></canvas>
+
+  <!-- ========================================================================
+       1. CINEMATIC OPENING EXPERIENCE (100dvh Overlay)
+       ======================================================================== -->
+  <div id="opening-overlay" class="fixed inset-0 z-50 flex flex-col items-center justify-center px-6 text-center min-h-[100dvh]">
+    <div class="max-w-lg w-full flex flex-col items-center">
+      <!-- Subtle top ornament -->
+      <p class="text-gold-400/90 uppercase tracking-[0.28em] text-[11px] sm:text-xs mb-6 font-medium">
+        Daniel &amp; Jem · Nuestro Pequeño Para Siempre
+      </p>
+
+      <!-- 3D Luxury Envelope -->
+      <div class="envelope-scene mb-8 cursor-pointer" id="opening-envelope-trigger" role="button" tabindex="0" aria-label="Abrir sobre de aniversario">
+        <div class="luxury-envelope" id="opening-envelope">
+          <div class="env-back"></div>
+
+          <!-- Inner Invitation Card -->
+          <div class="env-card">
+            <span class="text-[10px] uppercase tracking-[0.25em] text-gold-600 mb-1">Para Mamá y Papá</span>
+            <p class="font-serif text-2xl sm:text-3xl text-burgundy-800 italic leading-tight">Feliz Aniversario</p>
+            <div class="w-12 h-[1px] bg-gold-500/60 my-2"></div>
+            <p class="font-script text-2xl text-crimson">Daniel &amp; Jem</p>
+          </div>
+
+          <!-- Front Pockets -->
+          <div class="env-pocket"></div>
+          <div class="env-pocket-bottom"></div>
+
+          <!-- 3D Top Flap -->
+          <div class="env-flap">
+            <div class="env-flap-inner"></div>
+          </div>
+
+          <!-- Champagne Gold Wax Seal -->
+          <div class="wax-seal" aria-hidden="true">
+            <span class="font-serif font-semibold text-burgundy-900 text-base tracking-wider select-none">D &amp; J</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Opening Text -->
+      <h1 class="font-serif text-2xl sm:text-3xl md:text-4xl text-ivory-50 italic font-normal mb-6 tracking-wide">
+        Una sorpresa muy especial os espera…
+      </h1>
+
+      <!-- Interactive Open Button -->
+      <button id="open-gift-btn"
+        class="group relative inline-flex items-center gap-3 px-8 py-4 rounded-full bg-gradient-to-r from-gold-600 via-gold-500 to-gold-400 text-burgundy-950 font-medium text-sm sm:text-base tracking-wide shadow-[0_12px_35px_rgba(212,175,55,0.38)] hover:shadow-[0_16px_45px_rgba(233,211,142,0.55)] hover:-translate-y-0.5 active:translate-y-0 transition-all duration-300 cursor-pointer">
+        <span>Abrir vuestro regalo 💌</span>
+      </button>
+
+      <p class="mt-5 text-blush-200/70 text-xs tracking-wide">
+        Subid un poquito el volumen para disfrutar de la música ✨
+      </p>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       PERSISTENT FLOATING MUSIC CONTROLLER
+       ======================================================================== -->
+  <div id="music-controller" class="fixed bottom-4 right-4 z-40 hidden items-center gap-1.5 glass-dark px-3 py-2 rounded-full shadow-xl text-ivory-50 transition-all duration-300">
+    <button id="music-play-btn" class="w-9 h-9 rounded-full flex items-center justify-center hover:bg-white/10 transition" aria-label="Reproducir o pausar música" title="Reproducir / Pausar">
+      <svg id="icon-pause" class="w-4 h-4 text-gold-400" fill="currentColor" viewBox="0 0 24 24"><path d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg>
+      <svg id="icon-play" class="w-4 h-4 text-gold-400 hidden" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+    </button>
+    <span id="music-status-label" class="text-[11px] text-gold-300/90 pr-1 hidden sm:inline font-medium tracking-wide">Melodía</span>
+    <button id="music-mute-btn" class="w-9 h-9 rounded-full flex items-center justify-center hover:bg-white/10 transition" aria-label="Silenciar música" title="Silenciar / Activar sonido">
+      <svg id="icon-vol-on" class="w-4 h-4 text-ivory-100" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H2v6h4l5 4V5zm4.54 3.46a5 5 0 010 7.07m2.83-9.9a9 9 0 010 12.73"/></svg>
+      <svg id="icon-vol-off" class="w-4 h-4 text-blush-300 hidden" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H2v6h4l5 4V5zm10 4l-6 6m0-6l6 6"/></svg>
+    </button>
+  </div>
+
+  <!-- ========================================================================
+       3. FLOATING NAVIGATION BAR
+       ======================================================================== -->
+  <header id="floating-nav" class="fixed top-3 left-1/2 -translate-x-1/2 z-30 w-[94%] max-w-5xl transition-all duration-500 opacity-0 -translate-y-4 pointer-events-none">
+    <nav class="glass-nav rounded-full px-4 sm:px-6 py-2.5 flex items-center justify-between" aria-label="Navegación principal">
+      <a href="#inicio" class="font-serif text-lg sm:text-xl font-semibold text-burgundy-800 tracking-wide flex items-center gap-1.5 shrink-0">
+        <span>D &amp; J</span>
+        <span class="text-crimson text-sm">❤️</span>
+      </a>
+
+      <!-- Desktop Links -->
+      <ul class="hidden lg:flex items-center gap-1 text-xs font-medium tracking-wide text-burgundy-900/80">
+        <li><a href="#inicio" class="nav-link px-3 py-1.5 rounded-full hover:text-crimson transition">Inicio</a></li>
+        <li><a href="#mensajes" class="nav-link px-3 py-1.5 rounded-full hover:text-crimson transition">Mensajes</a></li>
+        <li><a href="#galeria" class="nav-link px-3 py-1.5 rounded-full hover:text-crimson transition">Galería</a></li>
+        <li><a href="#sobres" class="nav-link px-3 py-1.5 rounded-full hover:text-crimson transition">Sobres secretos</a></li>
+        <li><a href="#juego" class="nav-link px-3 py-1.5 rounded-full hover:text-crimson transition">Zona divertida</a></li>
+        <li><a href="#historia" class="nav-link px-3 py-1.5 rounded-full hover:text-crimson transition">Nuestra historia</a></li>
+        <li><a href="#carta" class="nav-link px-3 py-1.5 rounded-full hover:text-crimson transition">Carta final</a></li>
+      </ul>
+
+      <!-- Mobile Menu Button -->
+      <button id="mobile-menu-btn" class="lg:hidden p-2 rounded-full text-burgundy-800 hover:bg-blush-200/50 transition" aria-label="Abrir menú de navegación" aria-expanded="false">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+        </svg>
+      </button>
+    </nav>
+
+    <!-- Mobile Collapsible Drawer -->
+    <div id="mobile-drawer" class="lg:hidden hidden mt-2 glass-nav rounded-2xl p-4 shadow-2xl">
+      <ul class="grid grid-cols-2 gap-2 text-sm font-medium text-burgundy-900">
+        <li><a href="#inicio" class="mobile-nav-link block px-3 py-2.5 rounded-xl hover:bg-blush-200/50 transition">Inicio</a></li>
+        <li><a href="#mensajes" class="mobile-nav-link block px-3 py-2.5 rounded-xl hover:bg-blush-200/50 transition">Mensajes</a></li>
+        <li><a href="#galeria" class="mobile-nav-link block px-3 py-2.5 rounded-xl hover:bg-blush-200/50 transition">Galería</a></li>
+        <li><a href="#sobres" class="mobile-nav-link block px-3 py-2.5 rounded-xl hover:bg-blush-200/50 transition">Sobres secretos</a></li>
+        <li><a href="#juego" class="mobile-nav-link block px-3 py-2.5 rounded-xl hover:bg-blush-200/50 transition">Zona divertida</a></li>
+        <li><a href="#historia" class="mobile-nav-link block px-3 py-2.5 rounded-xl hover:bg-blush-200/50 transition">Nuestra historia</a></li>
+        <li class="col-span-2"><a href="#carta" class="mobile-nav-link block px-3 py-2.5 rounded-xl bg-burgundy-800 text-ivory-50 text-center hover:bg-burgundy-700 transition">Carta final ❤️</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <!-- ========================================================================
+       MAIN CONTENT
+       ======================================================================== -->
+  <main id="main-content">
+
+    <!-- ======================================================================
+         2. HERO SECTION (id="inicio")
+         ====================================================================== -->
+    <section id="inicio" class="relative min-h-[100dvh] flex items-center justify-center px-5 pt-28 pb-20 overflow-hidden bg-gradient-to-b from-ivory-50 via-ivory-100 to-blush-100/60">
+      <!-- Subtle radial glow -->
+      <div class="absolute inset-0 pointer-events-none" style="background: radial-gradient(circle at 50% 35%, rgba(233, 211, 142, 0.16), transparent 60%);"></div>
+
+      <!-- Luxury Editorial Framed Card -->
+      <div class="relative z-10 max-w-3xl w-full mx-auto text-center px-6 sm:px-12 py-14 sm:py-20 rounded-3xl bg-ivory-50/80 border border-gold-500/30 shadow-[0_25px_70px_-20px_rgba(59,9,22,0.12)] backdrop-blur-sm">
+        <!-- Corner Gold Flourishes -->
+        <svg class="w-12 h-12 text-gold-500/50 absolute top-4 left-4" viewBox="0 0 60 60" fill="none"><path d="M4 40V12C4 7.58 7.58 4 12 4H40" stroke="currentColor" stroke-width="1.2"/><circle cx="12" cy="12" r="2.2" fill="currentColor"/></svg>
+        <svg class="w-12 h-12 text-gold-500/50 absolute top-4 right-4 rotate-90" viewBox="0 0 60 60" fill="none"><path d="M4 40V12C4 7.58 7.58 4 12 4H40" stroke="currentColor" stroke-width="1.2"/><circle cx="12" cy="12" r="2.2" fill="currentColor"/></svg>
+        <svg class="w-12 h-12 text-gold-500/50 absolute bottom-4 left-4 -rotate-90" viewBox="0 0 60 60" fill="none"><path d="M4 40V12C4 7.58 7.58 4 12 4H40" stroke="currentColor" stroke-width="1.2"/><circle cx="12" cy="12" r="2.2" fill="currentColor"/></svg>
+        <svg class="w-12 h-12 text-gold-500/50 absolute bottom-4 right-4 rotate-180" viewBox="0 0 60 60" fill="none"><path d="M4 40V12C4 7.58 7.58 4 12 4H40" stroke="currentColor" stroke-width="1.2"/><circle cx="12" cy="12" r="2.2" fill="currentColor"/></svg>
+
+        <!-- Delicate Rose Emblem -->
+        <div class="flex justify-center mb-5">
+          <svg class="w-12 h-12 text-crimson" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.3">
+            <path d="M32 54V30" stroke="#B48B22"/>
+            <path d="M32 42C24 42 20 37 20 32C25 32 29 35 32 42Z" fill="#E9D38E" fill-opacity="0.35" stroke="#B48B22"/>
+            <path d="M32 39C40 39 44 34 44 29C39 29 35 32 32 39Z" fill="#E9D38E" fill-opacity="0.35" stroke="#B48B22"/>
+            <path d="M32 30C24 30 19 24 21 16C25 18 28 21 32 24C36 21 39 18 43 16C45 24 40 30 32 30Z" fill="#F6DCE2" stroke="#8E1832"/>
+            <path d="M32 26C27 26 24 21 26 14C29 12 35 12 38 14C40 21 37 26 32 26Z" fill="#8E1832" fill-opacity="0.18" stroke="#8E1832"/>
+            <path d="M29 19C30.5 17 33.5 17 35 19C34 22 30 22 29 19Z" stroke="#8E1832"/>
+          </svg>
+        </div>
+
+        <!-- Eyebrow -->
+        <p class="uppercase tracking-[0.26em] text-[11px] sm:text-xs font-semibold text-gold-600 mb-4">
+          Daniel &amp; Jem — Our Little Forever
+        </p>
+
+        <!-- Main Heading -->
+        <h1 class="font-serif text-4xl sm:text-5xl md:text-6xl font-semibold text-burgundy-800 leading-[1.12] mb-5">
+          Feliz Aniversario, <br class="sm:hidden" />Daniel y Jem <span class="text-crimson inline-block">❤️</span>
+        </h1>
+
+        <div class="gold-divider max-w-xs mx-auto my-6"></div>
+
+        <!-- Subtitle -->
+        <p class="font-serif italic text-xl sm:text-2xl text-burgundy-700/90 mb-4 leading-relaxed">
+          Una historia preciosa, miles de sonrisas y una pequeña familia.
+        </p>
+
+        <!-- Secondary Heartfelt Line -->
+        <p class="text-sm sm:text-base text-burgundy-900/75 max-w-xl mx-auto leading-relaxed mb-8">
+          Hoy celebramos vuestra historia y la suerte que tengo de formar parte de ella.
+        </p>
+
+        <!-- Script Signature -->
+        <p class="font-script text-3xl sm:text-4xl text-crimson mb-8">
+          Con todo mi cariño, vuestro pequeño León ❤️
+        </p>
+
+        <!-- Scroll Cue -->
+        <a href="#mensajes" class="inline-flex flex-col items-center gap-2 text-xs uppercase tracking-[0.22em] text-gold-600 hover:text-crimson transition group">
+          <span>Descubrir vuestro regalo</span>
+          <span class="w-8 h-8 rounded-full border border-gold-500/40 flex items-center justify-center group-hover:translate-y-1 transition-transform">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+          </span>
+        </a>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         4. THE LOVE NOTES — 15 BEAUTIFUL MESSAGES (id="mensajes")
+         ====================================================================== -->
+    <section id="mensajes" class="py-24 px-5 sm:px-8 max-w-6xl mx-auto">
+      <div class="text-center max-w-2xl mx-auto mb-12 reveal-on-scroll">
+        <span class="uppercase tracking-[0.25em] text-xs font-semibold text-gold-600">Colección Editorial</span>
+        <h2 class="font-serif text-4xl sm:text-5xl text-burgundy-800 font-semibold mt-2 mb-4">15 notas de cariño 💌</h2>
+        <div class="gold-divider max-w-[160px] mx-auto mb-4"></div>
+        <p class="text-burgundy-900/75 text-sm sm:text-base leading-relaxed">
+          Quince pequeños detalles escritos desde el corazón para recordaros lo especiales que sois, por separado y juntos.
+        </p>
+      </div>
+
+      <!-- Category Filter Pills -->
+      <div id="notes-filter-bar" class="flex flex-wrap justify-center gap-2 mb-12 reveal-on-scroll" role="tablist" aria-label="Filtrar notas por categoría">
+        <!-- Rendered dynamically -->
+      </div>
+
+      <!-- 15 Luxury Stationery Cards Grid -->
+      <div id="notes-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-7">
+        <!-- Rendered dynamically -->
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         5. OUR LITTLE GALLERY (id="galeria")
+         ====================================================================== -->
+    <section id="galeria" class="py-24 px-5 sm:px-8 bg-gradient-to-b from-blush-100/50 via-ivory-100 to-ivory-50 border-y border-gold-500/20">
+      <div class="max-w-6xl mx-auto">
+        <div class="text-center max-w-2xl mx-auto mb-14 reveal-on-scroll">
+          <span class="uppercase tracking-[0.25em] text-xs font-semibold text-gold-600">Álbum Familiar</span>
+          <h2 class="font-serif text-4xl sm:text-5xl text-burgundy-800 font-semibold mt-2 mb-4">Pequeños momentos, grandes recuerdos. 📸</h2>
+          <div class="gold-divider max-w-[160px] mx-auto mb-4"></div>
+          <p class="text-burgundy-900/75 text-sm sm:text-base leading-relaxed">
+            Tocad cualquier marco para subir vuestras fotos favoritas desde el iPad, el móvil o el ordenador, y haced clic en una foto para verla a pantalla completa.
+          </p>
+        </div>
+
+        <!-- Highlighted Subsection: Los tres juntos ❤️ -->
+        <div class="mb-16 reveal-on-scroll">
+          <div class="flex items-center justify-center gap-3 mb-8">
+            <div class="h-[1px] w-12 bg-gold-500/50"></div>
+            <h3 class="font-serif text-2xl sm:text-3xl italic text-crimson font-semibold">Los tres juntos ❤️</h3>
+            <div class="h-[1px] w-12 bg-gold-500/50"></div>
+          </div>
+          <div id="gallery-featured-grid" class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <!-- 3 prominent featured Polaroids -->
+          </div>
+        </div>
+
+        <!-- Additional Memories Grid -->
+        <div class="reveal-on-scroll">
+          <div class="flex items-center justify-center gap-3 mb-8">
+            <div class="h-[1px] w-10 bg-gold-500/40"></div>
+            <h3 class="font-serif text-xl sm:text-2xl text-burgundy-800">Más instantes inolvidables</h3>
+            <div class="h-[1px] w-10 bg-gold-500/40"></div>
+          </div>
+          <div id="gallery-more-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+            <!-- 6+ Polaroids -->
+          </div>
+        </div>
+
+        <!-- Add Another Memory Button -->
+        <div class="text-center mt-12">
+          <button id="add-photo-slot-btn" class="inline-flex items-center gap-2 px-6 py-3 rounded-full border border-gold-500/60 bg-ivory-50 text-burgundy-800 text-sm font-medium hover:bg-burgundy-800 hover:text-ivory-50 hover:border-burgundy-800 transition-all shadow-sm cursor-pointer">
+            <span>+ Añadir otro recuerdo</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         6. SECRET ENVELOPES (id="sobres")
+         ====================================================================== -->
+    <section id="sobres" class="py-24 px-5 sm:px-8 max-w-6xl mx-auto">
+      <div class="text-center max-w-2xl mx-auto mb-14 reveal-on-scroll">
+        <span class="uppercase tracking-[0.25em] text-xs font-semibold text-gold-600">Confidencias Selladas</span>
+        <h2 class="font-serif text-4xl sm:text-5xl text-burgundy-800 font-semibold mt-2 mb-4">Sobres secretos 💝</h2>
+        <div class="gold-divider max-w-[160px] mx-auto mb-4"></div>
+        <p class="text-burgundy-900/75 text-sm sm:text-base leading-relaxed">
+          Cinco sobres lacrados que guardan palabras muy especiales. Tocad cada sobre para romper su sello y descubrir su mensaje.
+        </p>
+      </div>
+
+      <div id="envelopes-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 justify-items-center">
+        <!-- 5 Interactive 3D Secret Envelopes rendered dynamically -->
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         7. THE FUN ZONE — ONE INTERACTIVE GAME (id="juego")
+         ====================================================================== -->
+    <section id="juego" class="py-24 px-5 sm:px-8 bg-gradient-to-b from-burgundy-900 via-burgundy-800 to-burgundy-900 text-ivory-50 relative overflow-hidden">
+      <div class="absolute inset-0 opacity-20 pointer-events-none" style="background: radial-gradient(circle at 20% 20%, #D4AF37 0%, transparent 45%), radial-gradient(circle at 80% 80%, #8E1832 0%, transparent 50%);"></div>
+
+      <div class="max-w-3xl mx-auto relative z-10">
+        <div class="text-center mb-10 reveal-on-scroll">
+          <span class="uppercase tracking-[0.25em] text-xs font-semibold text-gold-400">Zona Divertida</span>
+          <h2 class="font-serif text-4xl sm:text-5xl text-ivory-50 font-semibold mt-2 mb-3">¿Quién es más probable que…? 😂</h2>
+          <div class="gold-divider max-w-[160px] mx-auto mb-4"></div>
+          <p class="text-blush-200/85 text-sm sm:text-base">
+            Un pequeño juego en familia para reírnos un rato. ¡Sed sinceros y elegid sin hacer trampas!
+          </p>
+        </div>
+
+        <!-- Game Card Container -->
+        <div id="game-container" class="bg-ivory-50 text-burgundy-900 rounded-3xl p-6 sm:p-10 shadow-[0_30px_80px_rgba(0,0,0,0.45)] border border-gold-500/40 reveal-on-scroll">
+          <!-- Progress Bar & Counter -->
+          <div id="game-header" class="mb-8">
+            <div class="flex items-center justify-between text-xs font-semibold uppercase tracking-wider text-gold-600 mb-2">
+              <span id="game-progress-text">Pregunta 1 de 10</span>
+              <span id="game-progress-pct">10%</span>
+            </div>
+            <div class="w-full h-2 bg-blush-200/70 rounded-full overflow-hidden">
+              <div id="game-progress-bar" class="h-full bg-gradient-to-r from-crimson via-gold-600 to-gold-400 rounded-full transition-all duration-500" style="width: 10%"></div>
+            </div>
+          </div>
+
+          <!-- Active Question Screen -->
+          <div id="game-play-screen">
+            <div class="min-h-[110px] flex items-center justify-center text-center mb-8">
+              <h3 id="game-question-text" class="font-serif text-2xl sm:text-3xl md:text-4xl text-burgundy-800 font-semibold leading-snug">
+                <!-- Question text -->
+              </h3>
+            </div>
+
+            <!-- 3 Choice Buttons -->
+            <div id="game-choices" class="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4 mb-6">
+              <button data-choice="daniel" class="game-choice-btn py-4 px-5 rounded-2xl border-2 border-burgundy-800/15 bg-ivory-100 hover:bg-burgundy-800 hover:text-ivory-50 hover:border-burgundy-800 font-semibold text-base transition-all duration-200 shadow-sm cursor-pointer">
+                Daniel
+              </button>
+              <button data-choice="jem" class="game-choice-btn py-4 px-5 rounded-2xl border-2 border-burgundy-800/15 bg-ivory-100 hover:bg-crimson hover:text-ivory-50 hover:border-crimson font-semibold text-base transition-all duration-200 shadow-sm cursor-pointer">
+                Jem
+              </button>
+              <button data-choice="both" class="game-choice-btn py-4 px-5 rounded-2xl border-2 border-gold-500/40 bg-gold-300/20 hover:bg-gold-500 hover:text-burgundy-950 hover:border-gold-500 font-semibold text-base transition-all duration-200 shadow-sm cursor-pointer">
+                ¡Los dos!
+              </button>
+            </div>
+
+            <!-- Reaction Box -->
+            <div id="game-reaction-box" class="hidden rounded-2xl bg-blush-100 border border-gold-500/35 p-5 text-center transition-all">
+              <p id="game-reaction-text" class="text-burgundy-800 text-sm sm:text-base font-medium leading-relaxed mb-4"></p>
+              <button id="game-next-btn" class="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-burgundy-800 text-ivory-50 text-sm font-medium hover:bg-crimson transition cursor-pointer">
+                <span>Siguiente pregunta →</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Final Celebration Screen -->
+          <div id="game-result-screen" class="hidden text-center py-4">
+            <div class="text-4xl mb-3">🎉🥂❤️</div>
+            <p class="uppercase tracking-[0.22em] text-xs font-semibold text-gold-600 mb-2">Resultado Oficial de la Familia</p>
+            <h3 id="game-final-title" class="font-serif text-3xl sm:text-4xl text-burgundy-800 font-semibold mb-3"></h3>
+            <p id="game-final-subtitle" class="text-burgundy-900/75 text-sm sm:text-base max-w-md mx-auto mb-8"></p>
+
+            <!-- Score Breakdown Bars -->
+            <div class="grid grid-cols-3 gap-3 sm:gap-5 max-w-md mx-auto mb-8">
+              <div class="p-4 rounded-2xl bg-ivory-100 border border-gold-500/25">
+                <p class="text-xs uppercase tracking-wider text-burgundy-900/60 mb-1">Daniel</p>
+                <p id="score-daniel" class="font-serif text-3xl font-bold text-burgundy-800">0</p>
+              </div>
+              <div class="p-4 rounded-2xl bg-blush-100 border border-crimson/20">
+                <p class="text-xs uppercase tracking-wider text-burgundy-900/60 mb-1">Jem</p>
+                <p id="score-jem" class="font-serif text-3xl font-bold text-crimson">0</p>
+              </div>
+              <div class="p-4 rounded-2xl bg-gold-300/20 border border-gold-500/35">
+                <p class="text-xs uppercase tracking-wider text-burgundy-900/60 mb-1">¡Los dos!</p>
+                <p id="score-both" class="font-serif text-3xl font-bold text-gold-600">0</p>
+              </div>
+            </div>
+
+            <button id="game-replay-btn" class="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-gradient-to-r from-burgundy-800 to-crimson text-ivory-50 text-sm font-medium hover:shadow-lg transition cursor-pointer">
+              <span>Volver a jugar 🔄</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         8. OUR LITTLE FAMILY TIMELINE (id="historia")
+         ====================================================================== -->
+    <section id="historia" class="py-24 px-5 sm:px-8 max-w-5xl mx-auto">
+      <div class="text-center max-w-2xl mx-auto mb-16 reveal-on-scroll">
+        <span class="uppercase tracking-[0.25em] text-xs font-semibold text-gold-600">Línea del Tiempo</span>
+        <h2 class="font-serif text-4xl sm:text-5xl text-burgundy-800 font-semibold mt-2 mb-4">Nuestra pequeña historia 🌷</h2>
+        <div class="gold-divider max-w-[160px] mx-auto mb-4"></div>
+        <p class="text-burgundy-900/75 text-sm sm:text-base leading-relaxed">
+          Cada capítulo importante de vuestro camino. Podéis personalizar cada fecha y cada recuerdo activando el <em>Modo edición</em> al final de la página.
+        </p>
+      </div>
+
+      <!-- Timeline Vertical Spine -->
+      <div class="relative">
+        <div class="hidden md:block absolute left-1/2 -translate-x-1/2 top-0 bottom-0 w-[1.5px] bg-gradient-to-b from-transparent via-gold-500/60 to-transparent"></div>
+        <div class="md:hidden absolute left-4 top-0 bottom-0 w-[1.5px] bg-gradient-to-b from-transparent via-gold-500/60 to-transparent"></div>
+
+        <div id="timeline-list" class="space-y-10 md:space-y-14">
+          <!-- Milestones rendered dynamically -->
+        </div>
+      </div>
+
+      <div class="text-center mt-14 edit-only">
+        <button id="add-milestone-btn" class="inline-flex items-center gap-2 px-6 py-3 rounded-full border border-gold-500 bg-ivory-50 text-burgundy-800 text-sm font-medium hover:bg-burgundy-800 hover:text-ivory-50 transition cursor-pointer">
+          <span>+ Añadir un nuevo capítulo</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         9. THE GRAND FINALE — A LETTER FROM LEÓN (id="carta")
+         ====================================================================== -->
+    <section id="carta" class="relative py-28 px-5 sm:px-8 overflow-hidden text-ivory-50" style="background: radial-gradient(circle at 50% 25%, #590D22 0%, #3D0916 55%, #1E030A 100%);">
+      <!-- Floating SVG Rose Petals Container -->
+      <div id="finale-petals-layer" class="absolute inset-0 overflow-hidden pointer-events-none" aria-hidden="true"></div>
+
+      <div class="max-w-3xl mx-auto relative z-10">
+        <div class="text-center mb-10 reveal-on-scroll">
+          <span class="uppercase tracking-[0.28em] text-xs font-semibold text-gold-400">El Gran Final</span>
+          <h2 class="font-serif text-4xl sm:text-5xl text-ivory-50 font-semibold mt-2">Una carta de vuestro pequeño León ❤️</h2>
+        </div>
+
+        <!-- Luxury Stationery Paper -->
+        <article class="relative bg-ivory-50/95 text-burgundy-900 rounded-3xl p-8 sm:p-14 shadow-[0_30px_90px_rgba(0,0,0,0.55)] border border-gold-400/50">
+          <!-- Inner subtle gold frame -->
+          <div class="absolute inset-3 sm:inset-5 border border-gold-500/25 rounded-2xl pointer-events-none"></div>
+
+          <div id="leon-letter-body" class="relative z-10 font-serif text-xl sm:text-2xl leading-relaxed sm:leading-[1.85] space-y-6 text-burgundy-900">
+            <p class="letter-paragraph font-semibold text-crimson text-2xl sm:text-3xl">Queridos Daniel y Jem:</p>
+            <p class="letter-paragraph">Quizá no estuve cuando comenzó vuestra historia, pero me hace muy feliz formar parte de ella.</p>
+            <p class="letter-paragraph">Gracias por hacerme sentir querido, por todas las risas, los momentos compartidos y por darme un lugar tan especial en vuestra pequeña familia.</p>
+            <p class="letter-paragraph">No importa la distancia ni los kilómetros que nos separen. Siempre llevaré conmigo todos nuestros recuerdos.</p>
+            <p class="letter-paragraph">Espero que sigáis creando momentos preciosos, disfrutando de la vida y celebrando muchos aniversarios más.</p>
+            <p class="letter-paragraph">Y nunca olvidéis que tenéis a un pequeño León que os quiere muchísimo.</p>
+            <p class="letter-paragraph font-semibold text-burgundy-800">Feliz aniversario, mamá y papá. ❤️</p>
+            <p class="letter-paragraph font-script text-3xl sm:text-4xl text-crimson pt-2 leading-snug">
+              Con todo mi cariño,<br />Vuestro pequeño León.
+            </p>
+          </div>
+
+          <div class="relative z-10 mt-8 pt-4 border-t border-gold-500/25 flex justify-end">
+            <button id="reveal-all-letter-btn" class="text-xs uppercase tracking-widest text-gold-600 hover:text-crimson transition cursor-pointer">
+              Mostrar carta completa
+            </button>
+          </div>
+        </article>
+
+        <!-- Closing Line, Pulsing Heart & Celebration Button -->
+        <div class="text-center mt-14 reveal-on-scroll">
+          <p class="font-serif italic text-2xl sm:text-3xl text-gold-300 mb-6">
+            Una familia, una historia, un amor infinito.
+          </p>
+
+          <!-- Refined Pulsing Glowing SVG Heart -->
+          <div class="flex justify-center mb-8">
+            <svg class="w-14 h-14 text-gold-400 animate-heart-glow" viewBox="0 0 64 64" fill="currentColor" aria-hidden="true">
+              <path d="M32 55.2C30.8 54.2 10 38.6 10 22.8 10 14.5 16.4 8.5 24 8.5c4.5 0 8 2.4 8 5.8 0-3.4 3.5-5.8 8-5.8 7.6 0 14 6 14 14.3 0 15.8-20.8 31.4-22 32.4z"/>
+            </svg>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-center gap-4">
+            <button id="celebrate-again-btn" class="px-8 py-4 rounded-full bg-gradient-to-r from-gold-600 via-gold-500 to-gold-400 text-burgundy-950 font-semibold text-sm sm:text-base shadow-[0_12px_35px_rgba(212,175,55,0.4)] hover:shadow-[0_16px_45px_rgba(233,211,142,0.6)] hover:-translate-y-0.5 transition-all cursor-pointer">
+              Volver a celebrar ❤️
+            </button>
+            <button id="replay-envelope-btn" class="px-6 py-3.5 rounded-full border border-gold-400/50 text-gold-300 text-xs sm:text-sm uppercase tracking-wider hover:bg-white/10 transition cursor-pointer">
+              Volver a abrir el sobre 💌
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========================================================================
+       10. DISCREET FOOTER & PERSONALIZATION / PUBLISHING BAR
+       ======================================================================== -->
+  <footer class="bg-burgundy-950 text-blush-200/75 py-10 px-5 border-t border-gold-500/20">
+    <div class="max-w-5xl mx-auto flex flex-col items-center text-center gap-6">
+      <div>
+        <p class="font-serif text-xl text-gold-300">Daniel &amp; Jem — Our Little Forever</p>
+        <p class="text-xs text-blush-200/55 mt-1">Hecho con todo el amor del mundo por León ❤️</p>
+      </div>
+
+      <!-- Discreet Personalization Toolbar -->
+      <div class="flex flex-wrap items-center justify-center gap-3 pt-4 border-t border-white/10 w-full max-w-2xl">
+        <button id="toggle-edit-mode-btn" class="px-4 py-2 rounded-full text-xs font-medium border border-gold-500/40 text-gold-300 hover:bg-gold-500/15 transition cursor-pointer">
+          ✏️ Modo edición: <span id="edit-mode-label">Desactivado</span>
+        </button>
+        <button id="export-html-btn" class="px-4 py-2 rounded-full text-xs font-medium bg-gold-500/20 border border-gold-400/50 text-gold-300 hover:bg-gold-500 hover:text-burgundy-950 transition cursor-pointer">
+          ⬇️ Exportar web lista para publicar (.html)
+        </button>
+        <button id="reset-data-btn" class="px-4 py-2 rounded-full text-xs font-medium border border-white/15 text-blush-200/65 hover:text-ivory-50 hover:border-crimson transition cursor-pointer">
+          ↺ Restaurar originales
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ========================================================================
+       FULL-SCREEN LIGHTBOX MODAL (GALLERY)
+       ======================================================================== -->
+  <div id="lightbox-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-burgundy-950/95 backdrop-blur-md p-4 sm:p-8" role="dialog" aria-modal="true" aria-label="Visor de fotos">
+    <button id="lightbox-close" class="absolute top-4 right-4 sm:top-6 sm:right-6 w-11 h-11 rounded-full bg-white/10 text-ivory-50 hover:bg-white/20 flex items-center justify-center text-xl transition cursor-pointer" aria-label="Cerrar visor">✕</button>
+    <button id="lightbox-prev" class="absolute left-3 sm:left-6 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-white/10 text-ivory-50 hover:bg-white/20 flex items-center justify-center text-xl transition cursor-pointer" aria-label="Foto anterior">‹</button>
+    <button id="lightbox-next" class="absolute right-3 sm:right-6 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-white/10 text-ivory-50 hover:bg-white/20 flex items-center justify-center text-xl transition cursor-pointer" aria-label="Foto siguiente">›</button>
+
+    <div class="max-w-4xl w-full flex flex-col items-center">
+      <img id="lightbox-img" src="" alt="Recuerdo familiar" class="max-h-[75vh] max-w-full rounded-xl shadow-2xl border border-gold-400/30 object-contain transition-opacity duration-300" />
+      <div class="mt-5 text-center max-w-xl">
+        <h4 id="lightbox-title" class="font-serif text-2xl text-gold-300"></h4>
+        <p id="lightbox-caption" class="text-sm text-blush-200/85 mt-1"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       CUSTOM CONFIRMATION MODAL (No window.confirm / alert)
+       ======================================================================== -->
+  <div id="confirm-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-burgundy-950/80 backdrop-blur-sm p-4" role="dialog" aria-modal="true">
+    <div class="bg-ivory-50 text-burgundy-900 rounded-2xl max-w-md w-full p-6 sm:p-8 shadow-2xl border border-gold-500/40 text-center">
+      <h3 class="font-serif text-2xl font-semibold text-burgundy-800 mb-2">¿Restaurar todo al estado original?</h3>
+      <p class="text-sm text-burgundy-900/75 mb-6">
+        Se borrarán las fotos subidas y los textos editados en este navegador para volver a la versión inicial.
+      </p>
+      <div class="flex justify-center gap-3">
+        <button id="confirm-cancel-btn" class="px-5 py-2.5 rounded-full border border-burgundy-800/20 text-sm font-medium hover:bg-blush-100 transition cursor-pointer">Cancelar</button>
+        <button id="confirm-ok-btn" class="px-5 py-2.5 rounded-full bg-crimson text-ivory-50 text-sm font-medium hover:bg-burgundy-800 transition cursor-pointer">Sí, restaurar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       TOAST NOTIFICATION
+       ======================================================================== -->
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-5 py-3 rounded-full glass-dark text-gold-300 text-xs sm:text-sm font-medium shadow-2xl opacity-0 pointer-events-none transition-all duration-300 translate-y-3">
+    Guardado ✨
+  </div>
+
+  <!-- Hidden file input shared for photo uploads -->
+  <input type="file" id="shared-photo-input" accept="image/*" class="hidden" />
+
+  <!-- ========================================================================
+       EMBEDDED INITIAL STATE (Replaced automatically when exporting HTML)
+       ======================================================================== -->
+  <script id="embedded-state-script" type="application/json">null</script>
+
+  <!-- ========================================================================
+       APPLICATION LOGIC
+       ======================================================================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      const STORAGE_KEY = 'daniel_jem_anniversary_v1';
+
+      /* ----------------------------------------------------------------------
+         1. DEFAULT DATA (Natural Spanish from Spain: vosotros / os / vuestra)
+         ---------------------------------------------------------------------- */
+      const DEFAULT_NOTES = [
+        { id: 1, category: 'Para Daniel', flower: 'olive', title: 'Tu forma de cuidar', text: 'Daniel, tienes esa calma bonita que hace que todo parezca más fácil cuando estás cerca. Gracias por estar siempre ahí con una sonrisa.' },
+        { id: 2, category: 'Para Jem', flower: 'rose', title: 'La luz de cada día', text: 'Jem, tienes un don especial para llenar cualquier momento de cariño y alegría. Contigo todo tiene un brillo diferente.' },
+        { id: 3, category: 'Los dos juntos', flower: 'peony', title: 'Un equipo imparable', text: 'Ver cómo os miráis, cómo os reís y cómo os apoyáis en todo es el mejor ejemplo de lo bonito que es quererse bien.' },
+        { id: 4, category: 'Nuestra familia', flower: 'jasmine', title: 'Mi lugar favorito', text: 'No hace falta un sitio enorme ni planes complicados: mi lugar favorito del mundo siempre será donde estemos los tres juntos.' },
+        { id: 5, category: 'Para Daniel', flower: 'lavender', title: 'Las mejores risas con papá', text: 'Gracias por tus bromas, por seguirme el juego en cada ocurrencia y por hacerme reír incluso en los días más normales.' },
+        { id: 6, category: 'Para Jem', flower: 'lily', title: 'El corazón de mamá', text: 'Gracias por escucharme siempre, por tu paciencia infinita y por hacerme sentir tan afortunado de tenerte en mi vida.' },
+        { id: 7, category: 'Los dos juntos', flower: 'camellia', title: 'Vuestra complicidad', text: 'Me encanta cuando os entendéis con una sola mirada o cuando empezáis a reíros de cualquier tontería. Esa magia es solo vuestra.' },
+        { id: 8, category: 'Recuerdos y futuro', flower: 'tulip', title: 'Todo lo que queda por vivir', text: 'Si lo que habéis vivido hasta ahora ya es precioso, no me quiero ni imaginar todas las aventuras que todavía os esperan.' },
+        { id: 9, category: 'Nuestra familia', flower: 'daisy', title: 'Gracias por elegirme', text: 'Quizá nuestra pequeña familia sea única a su manera, pero para mí es la más especial del universo entero.' },
+        { id: 10, category: 'Para Daniel', flower: 'fern', title: 'Un papá de diez', text: 'Admiro muchísimo tu forma de ser, tu sentido del humor y lo bien que cuidas de mamá y de mí. ¡Eres el mejor!' },
+        { id: 11, category: 'Para Jem', flower: 'magnolia', title: 'Siempre tan especial', text: 'Tienes una manera preciosa de hacer que los pequeños detalles importen de verdad. Nunca cambies esa forma tan bonita de ser.' },
+        { id: 12, category: 'Recuerdos y futuro', flower: 'cherry', title: 'Cada rato compartido', text: 'Cada conversación, cada partida, cada risa y cada momento juntos se queda guardado como un pequeño tesoro en mi memoria.' },
+        { id: 13, category: 'Los dos juntos', flower: 'orchid', title: 'Amor del bueno', text: 'Ojalá nunca perdáis las ganas de sorprenderos, de celebrar las cosas pequeñas y de seguir eligiéndoos cada día.' },
+        { id: 14, category: 'Nuestra familia', flower: 'poppy', title: 'Sin importar la distancia', text: 'Aunque a veces haya kilómetros de por medio, el cariño que nos une siempre encuentra la manera de sentirse cerquita.' },
+        { id: 15, category: 'Recuerdos y futuro', flower: 'rose', title: 'Por muchos aniversarios más', text: 'Hoy brindamos por vosotros, por vuestra historia y por todos los años felices que vais a seguir sumando juntos. ¡Os quiero muchísimo!' }
+      ];
+
+      const DEFAULT_GALLERY = [
+        { id: 'g1', featured: true, tilt: -2, title: 'Los tres juntos ❤️', caption: 'Nuestro rincón favorito de la galería. Toca para poner nuestra foto familiar.', image: '' },
+        { id: 'g2', featured: true, tilt: 1.5, title: 'Risas en familia', caption: 'Uno de esos momentos que siempre me sacan una sonrisa.', image: '' },
+        { id: 'g3', featured: true, tilt: -1.2, title: 'Nuestro pequeño equipo', caption: 'Daniel, Jem y León, siempre juntos en cada aventura.', image: '' },
+        { id: 'g4', featured: false, tilt: 1.8, title: 'Un recuerdo especial', caption: 'Añade aquí una captura bonita de vuestros momentos juntos.', image: '' },
+        { id: 'g5', featured: false, tilt: -1.6, title: 'Aventuras compartidas', caption: 'Porque cualquier plan es mejor si lo vivimos juntos.', image: '' },
+        { id: 'g6', featured: false, tilt: 1.2, title: 'Sonrisas que duran siempre', caption: 'Pequeños instantes que se convierten en grandes recuerdos.', image: '' },
+        { id: 'g7', featured: false, tilt: -2, title: 'Mamá y papá', caption: 'Mi pareja favorita celebrando su historia.', image: '' },
+        { id: 'g8', featured: false, tilt: 1.4, title: 'Un día inolvidable', caption: 'Toca la foto para subir vuestra imagen desde el móvil o iPad.', image: '' },
+        { id: 'g9', featured: false, tilt: -1, title: 'Para el recuerdo', caption: 'Otro pedacito bonito de nuestra pequeña familia.', image: '' }
+      ];
+
+      const DEFAULT_ENVELOPES = [
+        {
+          id: 'e1',
+          title: 'Un mensaje para mamá',
+          theme: { bg: '#E6B3BE', flap: '#F2CAD3', text: '#3D0916', sealBg: '#D4AF37', sealText: '#3D0916' },
+          message: 'Querida mamá Jem: gracias por tu cariño inmenso, por tu alegría y por hacerme sentir siempre tan querido. Eres el corazón de nuestra pequeña familia y tengo muchísima suerte de tenerte. ¡Feliz aniversario!'
+        },
+        {
+          id: 'e2',
+          title: 'Un mensaje para papá',
+          theme: { bg: '#590D22', flap: '#6E142D', text: '#FFFDF9', sealBg: '#E9D38E', sealText: '#3D0916' },
+          message: 'Querido papá Daniel: gracias por ser tan divertido, tan bueno y por cuidar siempre tan bien de mamá y de mí. Contigo cada rato es una aventura y una risa asegurada. ¡Feliz aniversario, papá!'
+        },
+        {
+          id: 'e3',
+          title: 'Un secreto de León',
+          theme: { bg: '#FBF7F2', flap: '#F1E6D8', text: '#3D0916', sealBg: '#8E1832', sealText: '#FFFDF9' },
+          message: 'Os confieso un secreto: cada vez que os veo felices y pasándolo bien juntos, a mí se me dibuja una sonrisa gigante. Veros tan bien es uno de mis regalos favoritos.'
+        },
+        {
+          id: 'e4',
+          title: 'Un deseo especial',
+          theme: { bg: '#D4AF37', flap: '#E2C35D', text: '#24040C', sealBg: '#8E1832', sealText: '#FFFDF9' },
+          message: 'Mi deseo para vosotros es sencillo: que nunca os falten los abrazos, las risas hasta que duela la tripa, los sueños compartidos y las ganas de celebrar la vida juntos.'
+        },
+        {
+          id: 'e5',
+          title: 'Una sorpresa final',
+          theme: { bg: '#320B1C', flap: '#47132A', text: '#FFFDF9', sealBg: '#D4AF37', sealText: '#24040C' },
+          message: 'Esta sorpresa no cabe en una caja, porque es una promesa: pase el tiempo que pase, siempre tendréis aquí a vuestro pequeño León animándoos, queriéndoos y celebrando vuestro amor. ❤️'
+        }
+      ];
+
+      const DEFAULT_TIMELINE = [
+        { id: 't1', date: '[Vuestra fecha especial]', title: 'Cuando comenzó vuestra historia', description: 'El principio de un camino precioso que os trajo hasta aquí. Podéis editar este recuerdo con vuestras propias palabras.' },
+        { id: 't2', date: '[Un día inolvidable]', title: 'Recuerdos especiales', description: 'Esos momentos que se quedan grabados para siempre y que siempre apetece volver a recordar juntos.' },
+        { id: 't3', date: '[Vuestro momento favorito]', title: 'Vuestros momentos favoritos', description: 'Risas, conversaciones interminables y pequeños instantes cotidianos que hacen vuestra historia única.' },
+        { id: 't4', date: '[Nuestro comienzo]', title: 'Cuando nos convertimos en una pequeña familia', description: 'El capítulo más bonito para mí: el momento en el que pasé a formar parte de vuestras vidas.' },
+        { id: 't5', date: '[Hoy · Feliz Aniversario]', title: 'Vuestro aniversario de hoy', description: 'Celebrando todo lo vivido y brindando por todos los capítulos maravillosos que aún quedan por escribir.' }
+      ];
+
+      const GAME_QUESTIONS = [
+        { q: '¿Quién se ríe en el momento menos oportuno?', r: { daniel: '¡Daniel intentando aguantar la risa y fallando al instante! 😂', jem: '¡En cuanto Jem suelta la primera risita, ya no hay vuelta atrás! 🤭', both: '¡Si os miráis en un momento serio, estáis perdidos los dos! 🤣' } },
+        { q: '¿Quién se comería el último trozo de pizza?', r: { daniel: '¡Daniel mirando la caja con cara de inocente! 🍕😄', jem: '¡Jem diciendo "era para que no se quedara frío"! 🍕❤️', both: '¡Toca partirlo por la mitad o jugárselo a piedra, papel o tijera! 🍕✨' } },
+        { q: '¿Quién perdería las llaves y las tendría delante?', r: { daniel: '¡Papá buscando por toda la casa con las llaves en la mano! 🔑😂', jem: '¡Mamá mirando justo donde estaban desde el minuto uno! 🔑💛', both: '¡Equipo de búsqueda profesional en casa! 🕵️‍♂️🕵️‍♀️' } },
+        { q: '¿Quién haría más trampas jugando?', r: { daniel: '¡Daniel "reinterpretando" las reglas a su favor! 🎲😜', jem: '¡Jem con sonrisa angelical mientras cambia la puntuación! 😇🎲', both: '¡Aquí no se puede despistar nadie ni un segundo! 😂' } },
+        { q: '¿Quién canta peor pero con más confianza?', r: { daniel: '¡Concierto en directo de Daniel con 100% de actitud! 🎤🔥', jem: '¡Jem dando el alma en cada estribillo como una estrella! 🎤✨', both: '¡Dúo estelar en casa! León aplaude desde primera fila 👏🎶' } },
+        { q: '¿Quién se haría amigo de un desconocido en cinco minutos?', r: { daniel: '¡Daniel ya sabe su historia completa en dos minutos! 🤝😄', jem: '¡Jem cae bien a todo el mundo al instante! 🌸✨', both: '¡Sois puro encanto, os hacéis amigos hasta en la cola del pan! ❤️' } },
+        { q: '¿Quién se reiría tanto que no podría terminar una frase?', r: { daniel: '¡Daniel intentando contar un chiste y llorando de risa antes del final! 🤣', jem: '¡Jem sin aire de la risa y contagiándonos a todos! 😂❤️', both: '¡Las mejores risas de la casa son esas que no dejan ni hablar! 🥰' } },
+        { q: '¿Quién haría más fotos de cualquier tontería?', r: { daniel: '¡Daniel guardando cada momento divertido en el carrete! 📸😄', jem: '¡Jem creando el álbum más bonito de cada pequeño detalle! 📸✨', both: '¡Gracias a los dos nunca nos faltan recuerdos para la galería! ❤️' } },
+        { q: '¿Quién sería el primero en proponer una aventura?', r: { daniel: '¡Daniel siempre listo para un plan nuevo y emocionante! 🧭✨', jem: '¡Jem encendiendo la chispa de las mejores ideas! 🌟❤️', both: '¡Con vosotros dos siempre hay ganas de pasarlo bien! 🚀' } },
+        { q: '¿Quién sería el más competitivo jugando?', r: { daniel: '¡Daniel modo campeón activado desde la primera ronda! 🏆😄', jem: '¡Jem no da una partida por perdida jamás! 🏆🔥', both: '¡Partidas épicas aseguradas cada vez que jugáis juntos! 🎮❤️' } }
+      ];
+
+      /* ----------------------------------------------------------------------
+         2. STATE MANAGEMENT (Embedded Export > LocalStorage > Defaults)
+         ---------------------------------------------------------------------- */
+      function loadState() {
+        try {
+          const embeddedEl = document.getElementById('embedded-state-script');
+          if (embeddedEl && embeddedEl.textContent && embeddedEl.textContent.trim() !== 'null') {
+            const parsedEmbedded = JSON.parse(embeddedEl.textContent);
+            if (parsedEmbedded && parsedEmbedded.notes) return parsedEmbedded;
+          }
+        } catch (e) { /* ignore */ }
+
+        try {
+          const saved = localStorage.getItem(STORAGE_KEY);
+          if (saved) {
+            const parsed = JSON.parse(saved);
+            if (parsed && parsed.notes) return parsed;
+          }
+        } catch (e) { /* ignore */ }
+
+        return {
+          notes: JSON.parse(JSON.stringify(DEFAULT_NOTES)),
+          gallery: JSON.parse(JSON.stringify(DEFAULT_GALLERY)),
+          envelopes: JSON.parse(JSON.stringify(DEFAULT_ENVELOPES)),
+          timeline: JSON.parse(JSON.stringify(DEFAULT_TIMELINE))
+        };
+      }
+
+      let appState = loadState();
+      let isEditMode = false;
+
+      function saveState(showFeedback = true) {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+          if (showFeedback) showToast('Cambios guardados ✨');
+        } catch (e) {
+          showToast('Espacio lleno: usa fotos más pequeñas o exporta tu web.');
+        }
+      }
+
+      /* ----------------------------------------------------------------------
+         3. TOAST & CUSTOM CONFIRMATION MODAL
+         ---------------------------------------------------------------------- */
+      let toastTimer = null;
+      function showToast(msg) {
+        const t = document.getElementById('toast');
+        t.textContent = msg;
+        t.classList.remove('opacity-0', 'translate-y-3');
+        t.classList.add('opacity-100', 'translate-y-0');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          t.classList.add('opacity-0', 'translate-y-3');
+          t.classList.remove('opacity-100', 'translate-y-0');
+        }, 2800);
+      }
+
+      /* ----------------------------------------------------------------------
+         4. ROMANTIC WEB AUDIO SYNTHESIZER (Original F Major Piano/Harp & Pad)
+         ---------------------------------------------------------------------- */
+      const RomanticAudio = {
+        ctx: null,
+        masterGain: null,
+        isPlaying: false,
+        isMuted: false,
+        loopTimer: null,
+        step: 0,
+        // Gentle F major romantic progression (Fmaj7 - Dm9 - Bbmaj7 - C9sus4)
+        chords: [
+          [174.61, 220.00, 261.63, 329.63, 440.00], // Fmaj7
+          [146.83, 220.00, 261.63, 329.63, 349.23], // Dm9
+          [116.54, 174.61, 220.00, 293.66, 349.23], // Bbmaj7
+          [130.81, 196.00, 233.08, 293.66, 329.63]  // C9sus4 / C7
+        ],
+
+        init() {
+          if (this.ctx) return;
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (!AudioCtx) return;
+          this.ctx = new AudioCtx();
+          this.masterGain = this.ctx.createGain();
+          this.masterGain.gain.value = 0.22;
+          this.masterGain.connect(this.ctx.destination);
+        },
+
+        playNote(freq, duration, volume = 0.14, type = 'sine', delay = 0) {
+          if (!this.ctx || this.isMuted) return;
+          const now = this.ctx.currentTime + delay;
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+
+          osc.type = type;
+          osc.frequency.setValueAtTime(freq, now);
+
+          gain.gain.setValueAtTime(0.0001, now);
+          gain.gain.exponentialRampToValueAtTime(volume, now + 0.06);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+
+          osc.connect(gain);
+          gain.connect(this.masterGain);
+
+          osc.start(now);
+          osc.stop(now + duration + 0.05);
+        },
+
+        tick() {
+          if (!this.isPlaying || !this.ctx) return;
+          const chordIdx = Math.floor(this.step / 8) % this.chords.length;
+          const noteIdx = this.step % 8;
+          const chord = this.chords[chordIdx];
+
+          // Soft warm string pad on beat 0
+          if (noteIdx === 0) {
+            this.playNote(chord[0] * 0.5, 4.4, 0.09, 'sine', 0);
+            this.playNote(chord[2], 4.2, 0.05, 'triangle', 0.05);
+          }
+
+          // Delicate harp/electric piano arpeggio
+          const arpPattern = [0, 1, 2, 3, 4, 3, 2, 1];
+          const freq = chord[arpPattern[noteIdx]];
+          this.playNote(freq, 2.2, 0.11, 'sine', 0);
+          this.playNote(freq * 2, 1.4, 0.03, 'triangle', 0.02);
+
+          this.step++;
+        },
+
+        start() {
+          this.init();
+          if (!this.ctx) return;
+          if (this.ctx.state === 'suspended') this.ctx.resume();
+          if (this.isPlaying) return;
+          this.isPlaying = true;
+          this.tick();
+          this.loopTimer = setInterval(() => this.tick(), 580);
+          this.updateUI();
+        },
+
+        pause() {
+          this.isPlaying = false;
+          clearInterval(this.loopTimer);
+          this.updateUI();
+        },
+
+        togglePlay() {
+          if (this.isPlaying) this.pause();
+          else this.start();
+        },
+
+        toggleMute() {
+          this.isMuted = !this.isMuted;
+          if (this.masterGain && this.ctx) {
+            this.masterGain.gain.setTargetAtTime(this.isMuted ? 0 : 0.22, this.ctx.currentTime, 0.08);
+          }
+          this.updateUI();
+        },
+
+        updateUI() {
+          document.getElementById('icon-pause').classList.toggle('hidden', !this.isPlaying);
+          document.getElementById('icon-play').classList.toggle('hidden', this.isPlaying);
+          document.getElementById('icon-vol-on').classList.toggle('hidden', this.isMuted);
+          document.getElementById('icon-vol-off').classList.toggle('hidden', !this.isMuted);
+        }
+      };
+
+      /* ----------------------------------------------------------------------
+         5. AMBIENT & CELEBRATION CANVAS (Sparkles, Rose Petals, Confetti)
+         ---------------------------------------------------------------------- */
+      const CanvasFX = (function () {
+        const canvas = document.getElementById('ambient-canvas');
+        const ctx = canvas.getContext('2d');
+        let w = 0, h = 0;
+        const ambient = [];
+        const bursts = [];
+
+        function resize() {
+          w = canvas.width = window.innerWidth;
+          h = canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resize);
+        resize();
+
+        // Subtle ambient golden dust
+        for (let i = 0; i < 28; i++) {
+          ambient.push({
+            x: Math.random() * w,
+            y: Math.random() * h,
+            r: Math.random() * 2 + 0.8,
+            vy: -(Math.random() * 0.28 + 0.08),
+            vx: (Math.random() - 0.5) * 0.2,
+            alpha: Math.random() * 0.5 + 0.15
+          });
+        }
+
+        function spawnBurst(count = 75, mode = 'petals') {
+          const colors = mode === 'confetti'
+            ? ['#D4AF37', '#E9D38E', '#8E1832', '#F6DCE2', '#FFFDF9']
+            : ['#8E1832', '#C94A6A', '#E6B3BE', '#D4AF37', '#E9D38E'];
+
+          for (let i = 0; i < count; i++) {
+            const angle = Math.random() * Math.PI * 2;
+            const speed = Math.random() * 6 + 2.5;
+            bursts.push({
+              x: w * (0.2 + Math.random() * 0.6),
+              y: mode === 'confetti' ? h * 0.35 : h * 0.48,
+              vx: Math.cos(angle) * speed,
+              vy: Math.sin(angle) * speed - 3.5,
+              size: Math.random() * 7 + 4,
+              color: colors[Math.floor(Math.random() * colors.length)],
+              rot: Math.random() * Math.PI * 2,
+              vrot: (Math.random() - 0.5) * 0.14,
+              life: 1,
+              decay: Math.random() * 0.008 + 0.006,
+              shape: mode === 'confetti' ? 'rect' : (Math.random() > 0.35 ? 'petal' : 'heart')
+            });
+          }
+        }
+
+        function loop() {
+          ctx.clearRect(0, 0, w, h);
+
+          // Draw ambient sparkles
+          for (const p of ambient) {
+            p.x += p.vx;
+            p.y += p.vy;
+            if (p.y < -10) { p.y = h + 10; p.x = Math.random() * w; }
+            if (p.x < -10) p.x = w + 10;
+            if (p.x > w + 10) p.x = -10;
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+            ctx.fillStyle = `rgba(212, 175, 55, ${p.alpha})`;
+            ctx.fill();
+          }
+
+          // Draw bursts
+          for (let i = bursts.length - 1; i >= 0; i--) {
+            const b = bursts[i];
+            b.x += b.vx;
+            b.y += b.vy;
+            b.vy += 0.09; // gentle gravity
+            b.vx *= 0.99;
+            b.rot += b.vrot;
+            b.life -= b.decay;
+
+            if (b.life <= 0) {
+              bursts.splice(i, 1);
+              continue;
+            }
+
+            ctx.save();
+            ctx.translate(b.x, b.y);
+            ctx.rotate(b.rot);
+            ctx.globalAlpha = Math.max(0, b.life);
+            ctx.fillStyle = b.color;
+
+            if (b.shape === 'rect') {
+              ctx.fillRect(-b.size / 2, -b.size / 3, b.size, b.size * 0.6);
+            } else if (b.shape === 'heart') {
+              const s = b.size * 0.55;
+              ctx.beginPath();
+              ctx.moveTo(0, s);
+              ctx.bezierCurveTo(-s * 1.4, -s * 0.2, -s * 0.7, -s * 1.4, 0, -s * 0.5);
+              ctx.bezierCurveTo(s * 0.7, -s * 1.4, s * 1.4, -s * 0.2, 0, s);
+              ctx.fill();
+            } else {
+              // Rose petal
+              ctx.beginPath();
+              ctx.ellipse(0, 0, b.size * 0.7, b.size * 0.4, 0, 0, Math.PI * 2);
+              ctx.fill();
+            }
+            ctx.restore();
+          }
+
+          requestAnimationFrame(loop);
+        }
+
+        return { start: loop, burst: spawnBurst };
+      })();
+
+      /* ----------------------------------------------------------------------
+         6. OPENING EXPERIENCE HANDLER
+         ---------------------------------------------------------------------- */
+      function openGiftExperience() {
+        const env = document.getElementById('opening-envelope');
+        const overlay = document.getElementById('opening-overlay');
+        if (env.classList.contains('is-open')) return;
+
+        env.classList.add('is-open');
+        RomanticAudio.start();
+        CanvasFX.burst(85, 'petals');
+
+        setTimeout(() => {
+          overlay.classList.add('is-hidden');
+          const nav = document.getElementById('floating-nav');
+          nav.classList.remove('opacity-0', '-translate-y-4', 'pointer-events-none');
+          const mc = document.getElementById('music-controller');
+          mc.classList.remove('hidden');
+          mc.classList.add('flex');
+        }, 1250);
+      }
+
+      document.getElementById('open-gift-btn').addEventListener('click', openGiftExperience);
+      document.getElementById('opening-envelope-trigger').addEventListener('click', openGiftExperience);
+      document.getElementById('opening-envelope-trigger').addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openGiftExperience(); }
+      });
+
+      document.getElementById('music-play-btn').addEventListener('click', () => RomanticAudio.togglePlay());
+      document.getElementById('music-mute-btn').addEventListener('click', () => RomanticAudio.toggleMute());
+
+      /* ----------------------------------------------------------------------
+         7. BOTANICAL INLINE SVGs FOR THE 15 LOVE NOTES
+         ---------------------------------------------------------------------- */
+      function getFlowerSVG(type) {
+        const svgs = {
+          rose: '<svg class="w-7 h-7 text-crimson" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M16 28V16" stroke="#B48B22"/><path d="M16 16c-5 0-8-4-6-9 2 1 4 3 6 5 2-2 4-4 6-5 2 5-1 9-6 9z" fill="#F6DCE2"/><circle cx="16" cy="11" r="2.5"/></svg>',
+          peony: '<svg class="w-7 h-7 text-crimson" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.3"><circle cx="16" cy="14" r="6" fill="#F6DCE2"/><circle cx="16" cy="14" r="3"/><path d="M16 20v8M16 24c-3 0-5-2-5-4" stroke="#B48B22"/></svg>',
+          olive: '<svg class="w-7 h-7 text-gold-600" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M6 26C12 20 18 14 26 6"/><ellipse cx="13" cy="15" rx="3" ry="1.5" transform="rotate(-45 13 15)" fill="#E9D38E" fill-opacity="0.45"/><ellipse cx="19" cy="17" rx="3" ry="1.5" transform="rotate(45 19 17)" fill="#E9D38E" fill-opacity="0.45"/><ellipse cx="20" cy="10" rx="3" ry="1.5" transform="rotate(-45 20 10)" fill="#E9D38E" fill-opacity="0.45"/></svg>',
+          lavender: '<svg class="w-7 h-7 text-burgundy-700" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M16 28V8" stroke="#B48B22"/><circle cx="13" cy="10" r="1.6" fill="#E6B3BE"/><circle cx="19" cy="11" r="1.6" fill="#E6B3BE"/><circle cx="13" cy="15" r="1.6" fill="#E6B3BE"/><circle cx="19" cy="16" r="1.6" fill="#E6B3BE"/><circle cx="16" cy="7" r="1.6" fill="#E6B3BE"/></svg>',
+          jasmine: '<svg class="w-7 h-7 text-gold-600" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M16 6l2 7 7 2-7 2-2 7-2-7-7-2 7-2 2-7z" fill="#FBF0F3"/><circle cx="16" cy="15" r="2" fill="#D4AF37"/></svg>',
+          tulip: '<svg class="w-7 h-7 text-crimson" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M16 28V17" stroke="#B48B22"/><path d="M10 10c0 5 3 8 6 8s6-3 6-8l-3 3-3-4-3 4-3-3z" fill="#F6DCE2"/></svg>',
+          lily: '<svg class="w-7 h-7 text-crimson" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M16 27V15" stroke="#B48B22"/><path d="M16 15C10 15 8 10 11 6c2 2 4 4 5 9zm0 0c6 0 8-5 5-9-2 2-4 4-5 9z" fill="#F6DCE2"/></svg>'
+        };
+        return svgs[type] || svgs.rose;
+      }
+
+      /* ----------------------------------------------------------------------
+         8. RENDER 15 LOVE NOTES WITH CATEGORY FILTERS & EDITING
+         ---------------------------------------------------------------------- */
+      const NOTE_CATEGORIES = ['Todas (15)', 'Para Daniel', 'Para Jem', 'Los dos juntos', 'Nuestra familia', 'Recuerdos y futuro'];
+      let activeNoteCategory = 'Todas (15)';
+
+      function renderNotes() {
+        const filterBar = document.getElementById('notes-filter-bar');
+        filterBar.innerHTML = NOTE_CATEGORIES.map(cat => {
+          const active = cat === activeNoteCategory;
+          return `<button data-cat="${cat}" class="note-filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-medium transition cursor-pointer ${
+            active
+              ? 'bg-burgundy-800 text-ivory-50 shadow-md'
+              : 'bg-ivory-50 text-burgundy-800 border border-gold-500/35 hover:border-crimson'
+          }">${cat}</button>`;
+        }).join('');
+
+        filterBar.querySelectorAll('.note-filter-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            activeNoteCategory = btn.dataset.cat;
+            renderNotes();
+          });
+        });
+
+        const filtered = activeNoteCategory === 'Todas (15)'
+          ? appState.notes
+          : appState.notes.filter(n => n.category === activeNoteCategory);
+
+        const grid = document.getElementById('notes-grid');
+        grid.innerHTML = filtered.map((note, idx) => `
+          <article class="group relative bg-ivory-50 rounded-2xl p-6 sm:p-7 border border-gold-500/30 shadow-[0_10px_30px_-15px_rgba(59,9,22,0.12)] hover:shadow-[0_20px_45px_-15px_rgba(59,9,22,0.2)] hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <span class="text-[10px] uppercase tracking-[0.2em] font-semibold text-gold-600">${note.category}</span>
+                ${getFlowerSVG(note.flower)}
+              </div>
+              <h3 class="note-title font-serif text-2xl font-semibold text-burgundy-800 mb-3 editable-outline" contenteditable="${isEditMode}" data-id="${note.id}">${escapeHtml(note.title)}</h3>
+              <p class="note-text text-sm text-burgundy-900/80 leading-relaxed editable-outline" contenteditable="${isEditMode}" data-id="${note.id}">${escapeHtml(note.text)}</p>
+            </div>
+            <div class="mt-6 pt-3 border-t border-gold-500/15 flex items-center justify-between text-[11px] text-gold-600/80">
+              <span>Nota #${String(note.id).padStart(2, '0')}</span>
+              <span class="font-script text-lg text-crimson/80">León</span>
+            </div>
+          </article>
+        `).join('');
+
+        if (isEditMode) {
+          grid.querySelectorAll('.note-title').forEach(el => {
+            el.addEventListener('blur', () => {
+              const item = appState.notes.find(n => n.id === Number(el.dataset.id));
+              if (item) { item.title = el.textContent.trim(); saveState(); }
+            });
+          });
+          grid.querySelectorAll('.note-text').forEach(el => {
+            el.addEventListener('blur', () => {
+              const item = appState.notes.find(n => n.id === Number(el.dataset.id));
+              if (item) { item.text = el.textContent.trim(); saveState(); }
+            });
+          });
+        }
+      }
+
+      /* ----------------------------------------------------------------------
+         9. INTERACTIVE POLAROID GALLERY + PHOTO UPLOAD + LIGHTBOX
+         ---------------------------------------------------------------------- */
+      let pendingUploadSlotId = null;
+      const sharedPhotoInput = document.getElementById('shared-photo-input');
+
+      // Compress image via offscreen canvas so Roblox photos save reliably
+      function compressImageFile(file, maxDim = 900, quality = 0.78) {
+        return new Promise((resolve, reject) => {
+          const reader = new FileReader();
+          reader.onerror = reject;
+          reader.onload = (e) => {
+            const img = new Image();
+            img.onerror = reject;
+            img.onload = () => {
+              let { width, height } = img;
+              if (width > maxDim || height > maxDim) {
+                if (width > height) { height = Math.round((height * maxDim) / width); width = maxDim; }
+                else { width = Math.round((width * maxDim) / height); height = maxDim; }
+              }
+              const c = document.createElement('canvas');
+              c.width = width;
+              c.height = height;
+              const ctx = c.getContext('2d');
+              ctx.drawImage(img, 0, 0, width, height);
+              resolve(c.toDataURL('image/jpeg', quality));
+            };
+            img.src = e.target.result;
+          };
+          reader.readAsDataURL(file);
+        });
+      }
+
+      sharedPhotoInput.addEventListener('change', async (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file || !pendingUploadSlotId) return;
+        try {
+          const dataUrl = await compressImageFile(file);
+          const slot = appState.gallery.find(g => g.id === pendingUploadSlotId);
+          if (slot) {
+            slot.image = dataUrl;
+            saveState(true);
+            renderGallery();
+          }
+        } catch (err) {
+          showToast('No se pudo cargar esa imagen. Prueba con otra.');
+        } finally {
+          sharedPhotoInput.value = '';
+          pendingUploadSlotId = null;
+        }
+      });
+
+      function createPolaroidCard(item) {
+        const hasImg = Boolean(item.image);
+        return `
+          <div class="polaroid-frame" style="transform: rotate(${item.tilt}deg);">
+            <div class="washi-tape"></div>
+            <div class="relative aspect-[4/3] w-full overflow-hidden rounded-sm bg-gradient-to-br from-ivory-200 via-blush-100 to-ivory-100 border border-gold-500/20 group cursor-pointer gallery-photo-area" data-id="${item.id}">
+              ${hasImg
+                ? `<img src="${item.image}" alt="${escapeHtml(item.title)}" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />
+                   <div class="absolute inset-0 bg-burgundy-950/0 group-hover:bg-burgundy-950/25 transition flex items-center justify-center">
+                     <span class="opacity-0 group-hover:opacity-100 transition px-3 py-1.5 rounded-full bg-ivory-50/90 text-burgundy-900 text-xs font-medium shadow">Ver en grande 🔍</span>
+                   </div>`
+                : `<div class="w-full h-full flex flex-col items-center justify-center p-5 text-center">
+                     <svg class="w-9 h-9 text-gold-600/70 mb-2" fill="none" stroke="currentColor" stroke-width="1.3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5m-13.5-9L12 3m0 0l4.5 4.5M12 3v13.5"/></svg>
+                     <span class="font-serif text-lg text-burgundy-800">Toca para añadir vuestra foto</span>
+                     <span class="text-[11px] text-burgundy-900/55 mt-1">iPad · iPhone · Android · PC</span>
+                   </div>`
+              }
+              <button type="button" class="upload-trigger-btn absolute top-2 right-2 px-2.5 py-1 rounded-full bg-ivory-50/90 text-burgundy-800 text-[11px] font-medium shadow border border-gold-500/30 hover:bg-burgundy-800 hover:text-ivory-50 transition cursor-pointer ${hasImg ? 'opacity-90' : 'hidden'}" data-id="${item.id}" title="Cambiar foto">
+                📷 Cambiar
+              </button>
+            </div>
+            <div class="pt-4 px-1 text-center">
+              <h4 class="gallery-title font-serif text-xl font-semibold text-burgundy-800 editable-outline" contenteditable="true" data-id="${item.id}" title="Toca para editar el título">${escapeHtml(item.title)}</h4>
+              <p class="gallery-caption text-xs text-burgundy-900/70 mt-1 leading-relaxed editable-outline" contenteditable="true" data-id="${item.id}" title="Toca para editar la descripción">${escapeHtml(item.caption)}</p>
+            </div>
+          </div>
+        `;
+      }
+
+      function renderGallery() {
+        const featuredEl = document.getElementById('gallery-featured-grid');
+        const moreEl = document.getElementById('gallery-more-grid');
+
+        featuredEl.innerHTML = appState.gallery.filter(g => g.featured).map(createPolaroidCard).join('');
+        moreEl.innerHTML = appState.gallery.filter(g => !g.featured).map(createPolaroidCard).join('');
+
+        // Bind photo click (upload if empty, lightbox if has image)
+        document.querySelectorAll('.gallery-photo-area').forEach(area => {
+          area.addEventListener('click', (e) => {
+            if (e.target.closest('.upload-trigger-btn')) return;
+            const id = area.dataset.id;
+            const item = appState.gallery.find(g => g.id === id);
+            if (!item) return;
+            if (item.image) openLightbox(id);
+            else {
+              pendingUploadSlotId = id;
+              sharedPhotoInput.click();
+            }
+          });
+        });
+
+        // Bind explicit "Cambiar" button
+        document.querySelectorAll('.upload-trigger-btn').forEach(btn => {
+          btn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            pendingUploadSlotId = btn.dataset.id;
+            sharedPhotoInput.click();
+          });
+        });
+
+        // Bind inline caption & title editing
+        document.querySelectorAll('.gallery-title').forEach(el => {
+          el.addEventListener('blur', () => {
+            const item = appState.gallery.find(g => g.id === el.dataset.id);
+            if (item) { item.title = el.textContent.trim(); saveState(); }
+          });
+        });
+        document.querySelectorAll('.gallery-caption').forEach(el => {
+          el.addEventListener('blur', () => {
+            const item = appState.gallery.find(g => g.id === el.dataset.id);
+            if (item) { item.caption = el.textContent.trim(); saveState(); }
+          });
+        });
+      }
+
+      document.getElementById('add-photo-slot-btn').addEventListener('click', () => {
+        const newId = 'g_' + Date.now();
+        appState.gallery.push({
+          id: newId,
+          featured: false,
+          tilt: (Math.random() * 3 - 1.5).toFixed(1),
+          title: 'Nuevo recuerdo ❤️',
+          caption: 'Toca aquí para escribir vuestro recuerdo.',
+          image: ''
+        });
+        saveState();
+        renderGallery();
+      });
+
+      /* Lightbox Logic */
+      let lightboxIds = [];
+      let lightboxIndex = 0;
+
+      function openLightbox(id) {
+        lightboxIds = appState.gallery.filter(g => g.image).map(g => g.id);
+        lightboxIndex = lightboxIds.indexOf(id);
+        if (lightboxIndex === -1) return;
+        updateLightboxContent();
+        const modal = document.getElementById('lightbox-modal');
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      }
+
+      function updateLightboxContent() {
+        const item = appState.gallery.find(g => g.id === lightboxIds[lightboxIndex]);
+        if (!item) return;
+        const img = document.getElementById('lightbox-img');
+        img.style.opacity = '0.2';
+        setTimeout(() => {
+          img.src = item.image;
+          document.getElementById('lightbox-title').textContent = item.title;
+          document.getElementById('lightbox-caption').textContent = item.caption;
+          img.style.opacity = '1';
+        }, 120);
+      }
+
+      function closeLightbox() {
+        const modal = document.getElementById('lightbox-modal');
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+
+      document.getElementById('lightbox-close').addEventListener('click', closeLightbox);
+      document.getElementById('lightbox-prev').addEventListener('click', () => {
+        lightboxIndex = (lightboxIndex - 1 + lightboxIds.length) % lightboxIds.length;
+        updateLightboxContent();
+      });
+      document.getElementById('lightbox-next').addEventListener('click', () => {
+        lightboxIndex = (lightboxIndex + 1) % lightboxIds.length;
+        updateLightboxContent();
+      });
+      document.getElementById('lightbox-modal').addEventListener('click', (e) => {
+        if (e.target.id === 'lightbox-modal') closeLightbox();
+      });
+      document.addEventListener('keydown', (e) => {
+        const modal = document.getElementById('lightbox-modal');
+        if (modal.classList.contains('hidden')) return;
+        if (e.key === 'Escape') closeLightbox();
+        if (e.key === 'ArrowLeft') document.getElementById('lightbox-prev').click();
+        if (e.key === 'ArrowRight') document.getElementById('lightbox-next').click();
+      });
+
+      /* ----------------------------------------------------------------------
+         10. SECRET ENVELOPES (5 Interactive 3D Envelopes)
+         ---------------------------------------------------------------------- */
+      function renderEnvelopes() {
+        const grid = document.getElementById('envelopes-grid');
+        grid.innerHTML = appState.envelopes.map(env => `
+          <div class="secret-env-wrap w-full max-w-sm">
+            <div class="secret-env-card relative rounded-2xl overflow-hidden shadow-[0_18px_40px_-14px_rgba(36,4,12,0.28)] border border-gold-500/35 transition-all duration-500 cursor-pointer" data-id="${env.id}" style="background-color: ${env.theme.bg}; color: ${env.theme.text};">
+              <!-- Sealed View -->
+              <div class="env-sealed-view relative p-8 min-h-[220px] flex flex-col items-center justify-center text-center">
+                <!-- 3D Top Flap -->
+                <div class="secret-env-flap absolute top-0 left-0 right-0 h-28 pointer-events-none" style="background-color: ${env.theme.flap}; clip-path: polygon(0 0, 100% 0, 50% 100%); filter: drop-shadow(0 4px 6px rgba(0,0,0,0.16));"></div>
+
+                <!-- Wax Seal -->
+                <div class="relative z-10 w-14 h-14 rounded-full flex items-center justify-center shadow-lg mb-4 mt-4 border border-white/30" style="background-color: ${env.theme.sealBg}; color: ${env.theme.sealText};">
+                  <span class="font-serif font-bold text-sm">♥</span>
+                </div>
+
+                <h3 class="relative z-10 font-serif text-2xl font-semibold">${escapeHtml(env.title)}</h3>
+                <p class="relative z-10 text-xs uppercase tracking-[0.2em] opacity-75 mt-2">Toca para abrir 💌</p>
+              </div>
+
+              <!-- Opened Letter View (Hidden until clicked) -->
+              <div class="env-opened-view hidden bg-ivory-50 text-burgundy-900 p-7 text-center border-t-4 border-gold-500">
+                <p class="text-[11px] uppercase tracking-[0.22em] text-gold-600 font-semibold mb-2">${escapeHtml(env.title)}</p>
+                <p class="env-message-text font-serif text-lg sm:text-xl leading-relaxed text-burgundy-800 mb-6 editable-outline" contenteditable="${isEditMode}" data-id="${env.id}">${escapeHtml(env.message)}</p>
+                <button type="button" class="close-env-btn px-4 py-1.5 rounded-full border border-gold-500/40 text-xs text-burgundy-800 hover:bg-burgundy-800 hover:text-ivory-50 transition cursor-pointer">
+                  Cerrar sobre
+                </button>
+              </div>
+            </div>
+          </div>
+        `).join('');
+
+        grid.querySelectorAll('.secret-env-card').forEach(card => {
+          card.addEventListener('click', (e) => {
+            if (e.target.closest('.close-env-btn') || e.target.closest('.env-message-text')) return;
+            if (card.classList.contains('is-opened')) return;
+            card.classList.add('is-opened');
+            setTimeout(() => {
+              card.querySelector('.env-sealed-view').classList.add('hidden');
+              card.querySelector('.env-opened-view').classList.remove('hidden');
+            }, 420);
+          });
+
+          card.querySelector('.close-env-btn').addEventListener('click', (e) => {
+            e.stopPropagation();
+            card.querySelector('.env-opened-view').classList.add('hidden');
+            card.querySelector('.env-sealed-view').classList.remove('hidden');
+            setTimeout(() => card.classList.remove('is-opened'), 30);
+          });
+        });
+
+        if (isEditMode) {
+          grid.querySelectorAll('.env-message-text').forEach(el => {
+            el.addEventListener('blur', () => {
+              const item = appState.envelopes.find(v => v.id === el.dataset.id);
+              if (item) { item.message = el.textContent.trim(); saveState(); }
+            });
+          });
+        }
+      }
+
+      /* ----------------------------------------------------------------------
+         11. THE FUN ZONE — "¿Quién es más probable que…? 😂"
+         ---------------------------------------------------------------------- */
+      let gameIdx = 0;
+      let gameScores = { daniel: 0, jem: 0, both: 0 };
+      let gameLocked = false;
+
+      function renderGameQuestion() {
+        const total = GAME_QUESTIONS.length;
+        const pct = Math.round(((gameIdx + 1) / total) * 100);
+        document.getElementById('game-progress-text').textContent = `Pregunta ${gameIdx + 1} de ${total}`;
+        document.getElementById('game-progress-pct').textContent = `${pct}%`;
+        document.getElementById('game-progress-bar').style.width = `${pct}%`;
+
+        document.getElementById('game-question-text').textContent = GAME_QUESTIONS[gameIdx].q;
+        document.getElementById('game-reaction-box').classList.add('hidden');
+        document.querySelectorAll('.game-choice-btn').forEach(b => {
+          b.disabled = false;
+          b.classList.remove('opacity-50', 'ring-2', 'ring-gold-500');
+        });
+        gameLocked = false;
+      }
+
+      document.querySelectorAll('.game-choice-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          if (gameLocked) return;
+          gameLocked = true;
+          const choice = btn.dataset.choice;
+          gameScores[choice]++;
+
+          document.querySelectorAll('.game-choice-btn').forEach(b => {
+            b.disabled = true;
+            if (b !== btn) b.classList.add('opacity-50');
+            else b.classList.add('ring-2', 'ring-gold-500');
+          });
+
+          const reaction = GAME_QUESTIONS[gameIdx].r[choice];
+          document.getElementById('game-reaction-text').textContent = reaction;
+          document.getElementById('game-next-btn').querySelector('span').textContent =
+            gameIdx === GAME_QUESTIONS.length - 1 ? 'Ver resultado final 🎉' : 'Siguiente pregunta →';
+          document.getElementById('game-reaction-box').classList.remove('hidden');
+        });
+      });
+
+      document.getElementById('game-next-btn').addEventListener('click', () => {
+        if (gameIdx < GAME_QUESTIONS.length - 1) {
+          gameIdx++;
+          renderGameQuestion();
+        } else {
+          showGameResults();
+        }
+      });
+
+      function showGameResults() {
+        document.getElementById('game-play-screen').classList.add('hidden');
+        document.getElementById('game-header').classList.add('hidden');
+        document.getElementById('game-result-screen').classList.remove('hidden');
+
+        document.getElementById('score-daniel').textContent = gameScores.daniel;
+        document.getElementById('score-jem').textContent = gameScores.jem;
+        document.getElementById('score-both').textContent = gameScores.both;
+
+        let title = '¡El dúo más adorable del universo! ❤️';
+        let sub = 'Está clarísimo que os complementáis a la perfección y que con vosotros las risas nunca faltan.';
+        if (gameScores.daniel > gameScores.jem && gameScores.daniel >= gameScores.both) {
+          title = '¡Papá Daniel se lleva el trofeo hoy! 🏆😂';
+          sub = 'Entre siestas, bromas y aventuras, Daniel ha arrasado en esta ronda familiar.';
+        } else if (gameScores.jem > gameScores.daniel && gameScores.jem >= gameScores.both) {
+          title = '¡Mamá Jem gana el título oficial! 👑✨';
+          sub = 'Con su alegría, su sonrisa y su chispa, Jem se lleva el premio de esta partida.';
+        }
+        document.getElementById('game-final-title').textContent = title;
+        document.getElementById('game-final-subtitle').textContent = sub;
+
+        CanvasFX.burst(110, 'confetti');
+      }
+
+      document.getElementById('game-replay-btn').addEventListener('click', () => {
+        gameIdx = 0;
+        gameScores = { daniel: 0, jem: 0, both: 0 };
+        document.getElementById('game-result-screen').classList.add('hidden');
+        document.getElementById('game-header').classList.remove('hidden');
+        document.getElementById('game-play-screen').classList.remove('hidden');
+        renderGameQuestion();
+      });
+
+      /* ----------------------------------------------------------------------
+         12. OUR LITTLE FAMILY TIMELINE (Editable)
+         ---------------------------------------------------------------------- */
+      function renderTimeline() {
+        const list = document.getElementById('timeline-list');
+        list.innerHTML = appState.timeline.map((m, i) => {
+          const isLeft = i % 2 === 0;
+          return `
+            <div class="relative flex flex-col md:flex-row items-start md:items-center ${isLeft ? 'md:flex-row' : 'md:flex-row-reverse'}">
+              <!-- Floral Marker -->
+              <div class="absolute left-4 md:left-1/2 -translate-x-1/2 w-8 h-8 rounded-full bg-ivory-50 border-2 border-gold-500 flex items-center justify-center shadow-md z-10 text-crimson text-xs">
+                ✿
+              </div>
+
+              <!-- Card -->
+              <div class="pl-12 md:pl-0 w-full md:w-[46%] ${isLeft ? 'md:pr-8 md:text-right' : 'md:pl-8 md:text-left'}">
+                <div class="bg-ivory-50 rounded-2xl p-6 border border-gold-500/30 shadow-[0_12px_32px_-14px_rgba(59,9,22,0.12)] hover:border-gold-500/60 transition">
+                  <span class="tl-date inline-block text-xs uppercase tracking-[0.2em] font-semibold text-gold-600 mb-2 editable-outline" contenteditable="${isEditMode}" data-id="${m.id}">${escapeHtml(m.date)}</span>
+                  <h3 class="tl-title font-serif text-2xl font-semibold text-burgundy-800 mb-2 editable-outline" contenteditable="${isEditMode}" data-id="${m.id}">${escapeHtml(m.title)}</h3>
+                  <p class="tl-desc text-sm text-burgundy-900/75 leading-relaxed editable-outline" contenteditable="${isEditMode}" data-id="${m.id}">${escapeHtml(m.description)}</p>
+                </div>
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        if (isEditMode) {
+          list.querySelectorAll('.tl-date').forEach(el => el.addEventListener('blur', () => {
+            const item = appState.timeline.find(t => t.id === el.dataset.id);
+            if (item) { item.date = el.textContent.trim(); saveState(); }
+          }));
+          list.querySelectorAll('.tl-title').forEach(el => el.addEventListener('blur', () => {
+            const item = appState.timeline.find(t => t.id === el.dataset.id);
+            if (item) { item.title = el.textContent.trim(); saveState(); }
+          }));
+          list.querySelectorAll('.tl-desc').forEach(el => el.addEventListener('blur', () => {
+            const item = appState.timeline.find(t => t.id === el.dataset.id);
+            if (item) { item.description = el.textContent.trim(); saveState(); }
+          }));
+        }
+      }
+
+      document.getElementById('add-milestone-btn').addEventListener('click', () => {
+        appState.timeline.push({
+          id: 't_' + Date.now(),
+          date: '[Nueva fecha]',
+          title: 'Un nuevo capítulo especial',
+          description: 'Escribe aquí este recuerdo tan bonito de nuestra familia.'
+        });
+        saveState();
+        renderTimeline();
+      });
+
+      /* ----------------------------------------------------------------------
+         13. GRAND FINALE LETTER REVEAL & FLOATING ROSE PETALS
+         ---------------------------------------------------------------------- */
+      function initFinalePetals() {
+        const layer = document.getElementById('finale-petals-layer');
+        let html = '';
+        for (let i = 0; i < 16; i++) {
+          const left = Math.random() * 100;
+          const dur = 10 + Math.random() * 10;
+          const delay = Math.random() * -16;
+          const size = 14 + Math.random() * 12;
+          html += `
+            <svg class="finale-petal" style="left:${left}%; animation-duration:${dur}s; animation-delay:${delay}s; width:${size}px; height:${size}px;" viewBox="0 0 24 24" fill="${i % 3 === 0 ? '#E9D38E' : '#E6B3BE'}" fill-opacity="0.45">
+              <path d="M12 2C7 6 4 11 6 16c1.5 3.5 5 5 6 6 1-1 4.5-2.5 6-6 2-5-1-10-6-14z"/>
+            </svg>`;
+        }
+        layer.innerHTML = html;
+      }
+
+      let letterRevealed = false;
+      function revealLetterGradually() {
+        if (letterRevealed) return;
+        letterRevealed = true;
+        const paras = document.querySelectorAll('#leon-letter-body .letter-paragraph');
+        paras.forEach((p, idx) => {
+          setTimeout(() => p.classList.add('is-revealed'), idx * 650);
+        });
+      }
+
+      document.getElementById('reveal-all-letter-btn').addEventListener('click', () => {
+        letterRevealed = true;
+        document.querySelectorAll('#leon-letter-body .letter-paragraph').forEach(p => p.classList.add('is-revealed'));
+      });
+
+      document.getElementById('celebrate-again-btn').addEventListener('click', () => {
+        CanvasFX.burst(120, 'petals');
+        setTimeout(() => CanvasFX.burst(80, 'confetti'), 350);
+        showToast('¡Feliz aniversario, Daniel y Jem! ❤️');
+      });
+
+      document.getElementById('replay-envelope-btn').addEventListener('click', () => {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        const env = document.getElementById('opening-envelope');
+        const overlay = document.getElementById('opening-overlay');
+        env.classList.remove('is-open');
+        overlay.classList.remove('is-hidden');
+      });
+
+      /* ----------------------------------------------------------------------
+         14. NAVIGATION, MOBILE DRAWER & SCROLL OBSERVERS
+         ---------------------------------------------------------------------- */
+      const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+      const mobileDrawer = document.getElementById('mobile-drawer');
+      mobileMenuBtn.addEventListener('click', () => {
+        const isOpen = !mobileDrawer.classList.contains('hidden');
+        mobileDrawer.classList.toggle('hidden');
+        mobileMenuBtn.setAttribute('aria-expanded', String(!isOpen));
+      });
+      document.querySelectorAll('.mobile-nav-link').forEach(link => {
+        link.addEventListener('click', () => {
+          mobileDrawer.classList.add('hidden');
+          mobileMenuBtn.setAttribute('aria-expanded', 'false');
+        });
+      });
+
+      function initScrollObservers() {
+        const revealObs = new IntersectionObserver((entries) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              revealObs.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.12 });
+
+        document.querySelectorAll('.reveal-on-scroll').forEach(el => revealObs.observe(el));
+
+        // Letter reveal observer
+        const letterObs = new IntersectionObserver((entries) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              revealLetterGradually();
+              letterObs.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.25 });
+        letterObs.observe(document.getElementById('leon-letter-body'));
+
+        // Active nav link indicator
+        const sections = document.querySelectorAll('main section[id]');
+        const navLinks = document.querySelectorAll('.nav-link');
+        const navObs = new IntersectionObserver((entries) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              const id = entry.target.id;
+              navLinks.forEach(link => {
+                const match = link.getAttribute('href') === `#${id}`;
+                link.classList.toggle('bg-burgundy-800', match);
+                link.classList.toggle('text-ivory-50', match);
+              });
+            }
+          });
+        }, { rootMargin: '-40% 0px -55% 0px' });
+        sections.forEach(s => navObs.observe(s));
+      }
+
+      /* ----------------------------------------------------------------------
+         15. EDIT MODE, SELF-CONTAINED HTML EXPORT & RESET
+         ---------------------------------------------------------------------- */
+      document.getElementById('toggle-edit-mode-btn').addEventListener('click', () => {
+        isEditMode = !isEditMode;
+        document.body.classList.toggle('edit-mode', isEditMode);
+        document.getElementById('edit-mode-label').textContent = isEditMode ? 'Activado' : 'Desactivado';
+        renderNotes();
+        renderEnvelopes();
+        renderTimeline();
+        showToast(isEditMode ? 'Modo edición activado: toca cualquier texto para editarlo ✏️' : 'Modo edición desactivado ✨');
+      });
+
+      document.getElementById('export-html-btn').addEventListener('click', () => {
+        // Clone current document, embed current appState (including compressed photos), and download
+        const clone = document.documentElement.cloneNode(true);
+        // Ensure overlay is closed/reset for recipients when they open the exported file
+        const overlay = clone.querySelector('#opening-overlay');
+        if (overlay) overlay.classList.remove('is-hidden');
+        const env = clone.querySelector('#opening-envelope');
+        if (env) env.classList.remove('is-open');
+        const body = clone.querySelector('body');
+        if (body) body.classList.remove('edit-mode');
+
+        const stateScript = clone.querySelector('#embedded-state-script');
+        if (stateScript) {
+          stateScript.textContent = JSON.stringify(appState);
+        }
+
+        const htmlContent = '<!DOCTYPE html>\n' + clone.outerHTML;
+        const blob = new Blob([htmlContent], { type: 'text/html;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'daniel-y-jem-aniversario.html';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showToast('Web exportada con tus fotos y cambios ✨ Lista para publicar');
+      });
+
+      // Custom confirmation modal for reset
+      const confirmModal = document.getElementById('confirm-modal');
+      document.getElementById('reset-data-btn').addEventListener('click', () => {
+        confirmModal.classList.remove('hidden');
+        confirmModal.classList.add('flex');
+      });
+      document.getElementById('confirm-cancel-btn').addEventListener('click', () => {
+        confirmModal.classList.add('hidden');
+        confirmModal.classList.remove('flex');
+      });
+      document.getElementById('confirm-ok-btn').addEventListener('click', () => {
+        localStorage.removeItem(STORAGE_KEY);
+        appState = {
+          notes: JSON.parse(JSON.stringify(DEFAULT_NOTES)),
+          gallery: JSON.parse(JSON.stringify(DEFAULT_GALLERY)),
+          envelopes: JSON.parse(JSON.stringify(DEFAULT_ENVELOPES)),
+          timeline: JSON.parse(JSON.stringify(DEFAULT_TIMELINE))
+        };
+        renderNotes();
+        renderGallery();
+        renderEnvelopes();
+        renderTimeline();
+        confirmModal.classList.add('hidden');
+        confirmModal.classList.remove('flex');
+        showToast('Se han restaurado los contenidos originales ↺');
+      });
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      /* ----------------------------------------------------------------------
+         16. INITIALIZE EVERYTHING ON WINDOW LOAD
+         ---------------------------------------------------------------------- */
+      window.addEventListener('load', () => {
+        renderNotes();
+        renderGallery();
+        renderEnvelopes();
+        renderGameQuestion();
+        renderTimeline();
+        initFinalePetals();
+        initScrollObservers();
+        CanvasFX.start();
+      });
+    })();
+  </script>
+</body>
+</html>
